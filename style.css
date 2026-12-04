@@ -254,13 +254,12 @@ section[id] { scroll-margin-top: 28px; }
 .metric-table .metric-ours { background: var(--violet-light); color: var(--accent-dark); font-weight: 700; }
 .metric-card .metric-note { margin-top: .65rem; font-size: .875rem; }
 
-.templates { padding-top: 1rem; }
+.templates { padding-bottom: 1rem; }
 .template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .template-grid .enlarge-figure { display: grid; aspect-ratio: 1.28; place-items: center; padding: .65rem; background: #f7f5f9; border: 1px solid var(--line); border-radius: 12px; }
 .template-grid .enlarge-figure:hover { border-color: #a58bd7; }
 .template-grid img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .template-grid figcaption { margin-top: .4rem; color: var(--ink); font-size: .9rem; font-weight: 650; }
-.template-pdf { margin-top: 1.2rem; }
 
 @media (max-width: 760px) {
   .hero { padding-bottom: 1rem; }
