@@ -35,7 +35,7 @@ const visualViews = [
   { id: "reference", label: "Style reference" },
   { id: "unconditioned", label: "GPT Image", caption: "Prompt only" },
   { id: "astra", label: "GPT-6 Astra", caption: "Programmatic design", pptx: true },
-  { id: "editable", label: "DesignX", caption: "Editable reconstruction", pptx: true, featured: true }
+  { id: "editable", label: "DesignX (Ours)", caption: "Editable reconstruction", pptx: true, featured: true }
 ];
 
 const decompositionCases = [
@@ -49,7 +49,7 @@ const decompositionViews = [
   { id: "astra", label: "GPT-6 Astra", pptx: true },
   { id: "qwen", label: "Qwen-Image-Layered", pptx: true },
   { id: "magiclayer", label: "MagicLayer", pptx: true },
-  { id: "designx", label: "DesignX", pptx: true, featured: true }
+  { id: "designx", label: "DesignX (Ours)", pptx: true, featured: true }
 ];
 
 const svgCases = [
@@ -62,7 +62,7 @@ const svgViews = [
   { id: "starvector", label: "StarVector" },
   { id: "omnisvg", label: "OmniSVG" },
   { id: "internsvg", label: "InternSVG" },
-  { id: "designx", label: "DesignX", featured: true }
+  { id: "designx", label: "DesignX (Ours)", featured: true }
 ];
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
