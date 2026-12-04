@@ -34,7 +34,6 @@ const visualCases = [
 const visualViews = [
   { id: "reference", label: "Style reference" },
   { id: "unconditioned", label: "GPT Image", caption: "Prompt only" },
-  { id: "conditioned", label: "GPT Image", caption: "Prompt and style reference" },
   { id: "astra", label: "GPT-6 Astra", caption: "Programmatic design", pptx: true },
   { id: "editable", label: "DesignX", caption: "Editable reconstruction", pptx: true, featured: true }
 ];
@@ -47,9 +46,9 @@ const decompositionCases = [
 
 const decompositionViews = [
   { id: "reference", label: "Input raster" },
-  { id: "astra", label: "GPT-6 Astra" },
-  { id: "qwen", label: "Qwen-Image-Layered" },
-  { id: "magiclayer", label: "MagicLayer" },
+  { id: "astra", label: "GPT-6 Astra", pptx: true },
+  { id: "qwen", label: "Qwen-Image-Layered", pptx: true },
+  { id: "magiclayer", label: "MagicLayer", pptx: true },
   { id: "designx", label: "DesignX", pptx: true, featured: true }
 ];
 
@@ -68,12 +67,12 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 
-function createPowerPointControl(id, label, context) {
+function createPowerPointControl(id, context) {
   const link = document.createElement("a");
   link.className = "download-control";
   link.href = `${powerPointRelease}${id}.pptx`;
   link.download = `${id}.pptx`;
-  link.textContent = label;
+  link.textContent = "Download PPTX";
   link.setAttribute("aria-label", `${context} · Download PPTX`);
   return link;
 }
@@ -81,12 +80,14 @@ function createPowerPointControl(id, label, context) {
 const dialog = document.querySelector("#lightbox");
 const dialogTitle = document.querySelector("#lightbox-title");
 const dialogImage = document.querySelector("#lightbox-img");
+const dialogOriginal = document.querySelector("#lightbox-original");
 const dialogDownload = document.querySelector("#lightbox-download");
 
 function showPreview(title, imagePath, downloadPath, downloadLabel) {
   dialogTitle.textContent = title;
   dialogImage.src = imagePath;
   dialogImage.alt = title;
+  dialogOriginal.href = imagePath;
   dialogDownload.href = downloadPath;
   dialogDownload.textContent = downloadLabel;
   dialog.showModal();
@@ -113,18 +114,31 @@ dialog.addEventListener("click", (event) => {
 function renderGallery(container, selectedCase, views, format) {
   const cards = views.map((view) => {
     const stem = `assets/${selectedCase.id}-${view.id}`;
-    const previewPath = `${stem}.webp`;
-    const originalPath = format === "svg" ? `${stem}.svg` : previewPath;
+    const previewPath = `${stem}.webp?v=hd`;
+    const hasPdf = view.pptx || selectedCase.id === "ceramics";
+    const originalPath = format === "svg"
+      ? `${stem}.svg`
+      : `assets/detail/${selectedCase.id}-${view.id}.${hasPdf ? "pdf" : "webp"}`;
     const name = view.caption ? `${view.label} · ${view.caption}` : view.label;
     const title = `${selectedCase.title || selectedCase.name} · ${name}`;
 
     const card = document.createElement("figure");
     card.className = view.featured ? "gallery-card featured" : "gallery-card";
 
-    const media = document.createElement("button");
-    media.type = "button";
+    const media = document.createElement(hasPdf ? "a" : "button");
     media.className = "gallery-media";
-    media.setAttribute("aria-label", `Enlarge ${name}`);
+    if (hasPdf) {
+      media.href = originalPath;
+      media.target = "_blank";
+      media.rel = "noopener";
+      media.setAttribute("aria-label", `Open PDF of ${name} in a new tab`);
+    } else {
+      media.type = "button";
+      media.setAttribute("aria-label", `Enlarge ${name}`);
+      media.addEventListener("click", () => {
+        showPreview(title, originalPath, originalPath, format === "svg" ? "Download SVG" : "Download image");
+      });
+    }
 
     const image = document.createElement("img");
     image.src = previewPath;
@@ -146,16 +160,22 @@ function renderGallery(container, selectedCase, views, format) {
       caption.append(context);
     }
 
-    media.addEventListener("click", () => {
-      showPreview(title, originalPath, originalPath, format === "svg" ? "Download SVG" : "Download image");
-    });
-
     card.append(media, caption);
-    if (view.pptx) {
-      const download = document.createElement("div");
-      download.className = "gallery-download";
-      download.append(createPowerPointControl(`${selectedCase.id}-${view.id}`, "Download PPTX", title));
-      card.append(download);
+    if (hasPdf) {
+      const actions = document.createElement("div");
+      actions.className = "gallery-actions";
+      const pdf = document.createElement("a");
+      pdf.className = "download-control";
+      pdf.href = originalPath;
+      pdf.target = "_blank";
+      pdf.rel = "noopener";
+      pdf.textContent = "Open PDF";
+      pdf.setAttribute("aria-label", `${title} · Open PDF in a new tab`);
+      actions.append(pdf);
+      if (view.pptx) {
+        actions.append(createPowerPointControl(`${selectedCase.id}-${view.id}`, title));
+      }
+      card.append(actions);
     }
 
     return card;
@@ -219,47 +239,3 @@ setUpTabs("decomp", decompositionCases, (selectedCase) => {
 setUpTabs("svg", svgCases, (selectedCase) => {
   renderGallery(document.querySelector("#svg-gallery"), selectedCase, svgViews, "svg");
 });
-
-
-function createDownloadGroup(title, rows) {
-  const group = document.createElement("section");
-  group.className = "download-group";
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-  const list = document.createElement("ul");
-  rows.forEach(({ name, links }) => {
-    const row = document.createElement("li");
-    row.className = "download-row";
-    row.id = `download-${links[0].id}`;
-
-    const label = document.createElement("div");
-    label.className = "download-name";
-    label.textContent = name;
-    const options = document.createElement("div");
-    options.className = "download-options";
-    links.forEach(({ id, text, model }) => {
-      options.append(createPowerPointControl(id, text, `${name} · ${model}`));
-    });
-
-    row.append(label, options);
-    list.append(row);
-  });
-  group.append(heading, list);
-  return group;
-}
-
-const visualDownloads = visualCases.map((entry) => ({
-  name: entry.name,
-  links: [
-    { id: `${entry.id}-editable`, text: "DesignX PPTX", model: "DesignX" },
-    { id: `${entry.id}-astra`, text: "Astra PPTX", model: "GPT-6 Astra" }
-  ]
-}));
-const decompositionDownloads = decompositionCases.map((entry) => ({
-  name: entry.name,
-  links: [{ id: `${entry.id}-designx`, text: "DesignX PPTX", model: "DesignX" }]
-}));
-document.querySelector("#download-list").append(
-  createDownloadGroup("Design generation", visualDownloads),
-  createDownloadGroup("Raster decomposition", decompositionDownloads)
-);
