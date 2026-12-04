@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore DesignX, a research system for generating visuals from design references and turning them into editable designs.">
+  <meta property="og:title" content="DesignX: Coding and Generation for Recommendation-Based Visual Design">
+  <meta property="og:description" content="Reference-guided generation and editable design. Explore the paper’s visual comparisons.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zj-binxia.github.io/designx-project-page/assets/product-conditioned.webp">
+  <title>DesignX: Coding and Generation for Recommendation-Based Visual Design</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="DesignX home"><img src="assets/mark.svg" width="31" height="31" alt="">DesignX</a>
+      <nav aria-label="Site">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a class="nav-download" href="#downloads">PPTX downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Design<span>X</span></h1>
+        <p class="hero-title">Coding and Generation for <em>Recommendation-Based Visual Design</em></p>
+        <p class="hero-description">DesignX recommends templates for a design brief, adapts a selected reference, and reconstructs raster designs as editable text, vector shapes, and image layers.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#downloads">Download PowerPoints</a>
+          <a class="button button-secondary" href="#results">Compare results</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-art">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="hero-paper hero-reference">
+            <img src="assets/product-reference.webp" alt="Fragrance advertisement used as a style reference" fetchpriority="high">
+            <span>Style reference</span>
+          </div>
+          <div class="hero-paper hero-output">
+            <img src="assets/product-conditioned.webp" alt="Still Arc fictional cold-brew advertisement generated with the style reference" fetchpriority="high">
+            <span>Reference-guided result</span>
+          </div>
+        </div>
+        <figcaption>Style transfer from a fragrance advertisement to a fictional cold-brew campaign.</figcaption>
+      </figure>
+    </section>
+
+    <div class="shell byline">
+      <p>Bin Xia<sup>1</sup>, Jian Wang<sup>2</sup>, Jiehui Huang<sup>2</sup>, Wenhu Zhang<sup>2</sup>, Chengyao Wang<sup>1</sup>, Sitong Wu<sup>1</sup>, Mingkang Zhu<sup>1</sup>, Meng Chu<sup>2</sup>, Zhao Wang<sup>3</sup>, Yitong Wang<sup>3</sup>, Changsheng Lu<sup>2</sup>, Wenbo Li<sup>1</sup>, Bei Yu<sup>1</sup>, Jiaya Jia<sup>2</sup></p>
+      <p><sup>1</sup> CUHK &nbsp; <sup>2</sup> HKUST &nbsp; <sup>3</sup> ByteDance Inc.</p>
+    </div>
+
+    <section class="shell section results" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title">Visual comparisons</h2>
+        <p>Compare results for the same brief. Open the preview or download a PowerPoint to inspect its editable objects.</p>
+      </div>
+      <div class="tab-list" id="visual-tabs" role="tablist" aria-label="Visual comparison cases"></div>
+      <div class="case-panel" id="visual-panel" role="tabpanel" tabindex="0">
+        <div class="case-heading">
+          <div>
+            <h3 id="visual-title">Still Arc cold-brew advertisement</h3>
+            <p id="visual-description">Fictional product campaign</p>
+          </div>
+          <details class="prompt">
+            <summary>View prompt</summary>
+            <p id="visual-prompt"></p>
+          </details>
+        </div>
+        <div class="gallery visual-gallery" id="visual-gallery"></div>
+      </div>
+      <noscript><p>Enable JavaScript to switch cases and compare the examples.</p></noscript>
+    </section>
+
+    <section class="shell section downloads" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-heading">
+        <h2 id="downloads-title">Download PowerPoints</h2>
+        <p>Open the original .pptx files in PowerPoint to inspect individual text, shapes, and image layers.</p>
+      </div>
+      <div id="download-list" class="download-list"></div>
+      <noscript><p><a href="https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/product-editable.pptx">Download the Still Arc editable PowerPoint</a>.</p></noscript>
+    </section>
+
+    <div class="method-band">
+      <section class="shell section method" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <h2 id="method-title">How DesignX works</h2>
+          <p id="method-intro">DesignX combines a recommendation-based visual design agent with a raster decomposition system.</p>
+        </div>
+        <ol class="workflow">
+          <li><h3>Catalog design templates</h3><p>Index the template library by design type, scenario, subject, visual style, and other attributes.</p></li>
+          <li><h3>Recommend and generate</h3><p>Use coarse-to-fine retrieval to recommend templates for the brief, informed by past choices. Adapt the selected template with GPT-Image-2.</p></li>
+          <li><h3>Recover editable layers</h3><p>A vision-language model plans the decomposition and reconstructs simple vectors. An RGBA diffusion transformer recovers visual layers, and a dedicated predictor reconstructs typography.</p></li>
+        </ol>
+        <figure class="paper-figure">
+          <a href="assets/designx-method.webp" class="enlarge-figure" data-title="DesignX method overview"><img src="assets/designx-method.webp" width="1200" height="863" loading="lazy" alt="Paper figure showing template cataloging and recommendation, preference memory, raster decomposition, RGBA diffusion, and text attribute prediction"></a>
+          <figcaption>DesignX pipeline from the manuscript. Select the figure to enlarge it.</figcaption>
+        </figure>
+        <dl class="benchmark" aria-label="Library and evaluation scope">
+          <div><dt>Curated templates</dt><dd>33,354</dd></div>
+          <div><dt>Design requests</dt><dd>500</dd></div>
+          <div><dt>Visual categories</dt><dd>20</dd></div>
+          <div><dt>Raster designs for decomposition</dt><dd>150</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="shell section" id="decomposition" aria-labelledby="decomposition-title">
+      <div class="section-heading">
+        <h2 id="decomposition-title">Design decomposition</h2>
+        <p>Inspect how each method reconstructs the same input image, including the editable output from DesignX.</p>
+      </div>
+      <div class="tab-list" id="decomp-tabs" role="tablist" aria-label="Decomposition cases"></div>
+      <div class="case-panel compact-panel" id="decomp-panel" role="tabpanel" tabindex="0">
+        <div class="gallery visual-gallery" id="decomp-gallery"></div>
+      </div>
+      <figure class="paper-figure">
+        <a href="assets/designx-paper-gallery.webp" class="enlarge-figure" data-title="DesignX paper gallery"><img src="assets/designx-paper-gallery.webp" width="1200" height="953" loading="lazy" alt="Six paper examples comparing complete designs with their separated image, text, and vector elements"></a>
+        <figcaption>Original designs are outlined in red. The surrounding panels show their separated elements.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section vector" id="svg" aria-labelledby="svg-title">
+      <div class="section-heading">
+        <h2 id="svg-title">SVG comparisons</h2>
+        <p>Compare vector graphics generated for the same prompt. Select an image to inspect or download the SVG.</p>
+      </div>
+      <div class="tab-list" id="svg-tabs" role="tablist" aria-label="SVG comparison prompts"></div>
+      <div class="case-panel compact-panel" id="svg-panel" role="tabpanel" tabindex="0">
+        <div class="gallery svg-gallery" id="svg-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#top" aria-label="DesignX, back to top"><img src="assets/mark.svg" width="31" height="31" alt="">DesignX</a>
+      <a href="#downloads">PowerPoint downloads</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title"></h2>
+      <a class="button button-small" id="lightbox-download" download>Download</a>
+      <button class="close" type="button" aria-label="Close preview">×</button>
+    </div>
+    <div class="lightbox-image"><img id="lightbox-img" alt=""></div>
+  </dialog>
+</body>
+</html>
