@@ -10,64 +10,73 @@
   <meta property="og:image" content="https://zj-binxia.github.io/designx-project-page/assets/product-conditioned.webp?v=hd">
   <title>DesignX: Coding and Generation for Recommendation-Based Visual Design</title>
   <link rel="icon" href="assets/DesignX-Logo.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=designx-logo">
-  <script src="gallery.js?v=library" defer></script>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=showcase-1">
+  <script src="gallery.js?v=showcase-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="top">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="DesignX home"><img src="assets/DesignX-Logo.svg" width="36" height="36" alt="">DesignX</a>
+      <a class="brand" href="#top" aria-label="DesignX home"><img src="assets/DesignX-Logo.svg" width="40" height="40" alt="">DesignX</a>
       <nav aria-label="Site">
-        <a href="#evaluation">Results</a>
+        <a href="#results">Results</a>
         <a href="#method">Method</a>
         <a href="#templates">Templates</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="shell hero" id="overview" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Design<span>X</span></h1>
-        <p class="hero-title">Coding and Generation for <em>Recommendation-Based Visual Design</em></p>
-        <p class="hero-description">DesignX recommends templates for a design brief, adapts a selected reference, and reconstructs raster designs as editable text, vector shapes, and image layers.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#results">Compare designs</a>
-          <a class="button button-secondary" href="#evaluation">See benchmark results</a>
+    <section class="intro" id="overview" aria-labelledby="hero-title">
+      <div class="intro-body">
+        <h1 id="hero-title"><img src="assets/DesignX-Logo.svg" width="128" height="128" alt="" fetchpriority="high"><span>Design<span class="brand-x">X</span></span></h1>
+        <p class="topic">Coding and Generation for<br>Recommendation-Based Visual Design</p>
+        <div class="actions">
+          <a href="#results" class="button button-primary">Compare designs
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+          </a>
+          <a class="button button-secondary" href="#evaluation">Benchmarks</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <div class="hero-art">
-          <div class="hero-orbit" aria-hidden="true"></div>
-          <div class="hero-paper hero-reference">
-            <img src="assets/product-reference.webp?v=hd" alt="Fragrance advertisement used as a style reference" fetchpriority="high">
-            <span>Style reference</span>
+      <figure class="showcase">
+        <div class="strip-frame">
+          <div class="strip" id="featured-templates" role="group" aria-label="Selected design templates" tabindex="0">
+            <a href="assets/library/full/kyoto-city.webp" class="enlarge-figure" data-title="Brochure"><img src="assets/library/kyoto-city.webp" width="960" height="640" alt="Kyoto travel brochure overlaying bold white lettering on a mountain landscape"></a>
+            <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement"><img src="assets/library/day-tide.webp" width="960" height="960" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
+            <a href="assets/library/full/ferine.webp" class="enlarge-figure" data-title="Magazine cover"><img src="assets/library/ferine.webp" width="640" height="960" alt="FERINE fashion magazine cover with a fox in a burgundy suit"></a>
+            <a href="assets/library/full/sow-joy.webp" class="enlarge-figure" data-title="Poster"><img src="assets/library/sow-joy.webp" width="960" height="960" alt="Navy botanical poster with bold white typography and a yellow black-eyed Susan illustration"></a>
+            <a href="assets/library/full/tea-and-tales.webp" class="enlarge-figure" data-title="Invitation card"><img src="assets/library/tea-and-tales.webp" width="549" height="960" alt="Cream Tea and Tales afternoon invitation with red line art and a decorative border"></a>
+            <a href="assets/library/full/apple-harvest.webp" class="enlarge-figure" data-title="Photo collage"><img src="assets/library/apple-harvest.webp" width="960" height="768" alt="Autumn apple harvest collage with curved panels of orchard and kitchen photographs"></a>
+            <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface"><img src="assets/library/packet-path.webp" width="960" height="720" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
           </div>
-          <div class="hero-paper hero-output">
-            <img src="assets/product-conditioned.webp?v=hd" alt="Still Arc fictional cold-brew advertisement generated with the style reference" fetchpriority="high">
-            <span>Reference-guided result</span>
-          </div>
+          <button type="button" class="strip-control previous" aria-controls="featured-templates" aria-label="Previous template" hidden>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="strip-control next" aria-controls="featured-templates" aria-label="Next template" hidden>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
         </div>
-        <figcaption>Style transfer from a fragrance advertisement to a fictional cold-brew campaign.</figcaption>
+        <figcaption><a href="#templates">Explore the template library
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a></figcaption>
       </figure>
     </section>
 
     <div class="shell byline">
-      <p>Bin Xia<sup>1</sup>, Jian Wang<sup>2</sup>, Jiehui Huang<sup>2</sup>, Wenhu Zhang<sup>2</sup>, Chengyao Wang<sup>1</sup>, Sitong Wu<sup>1</sup>, Mingkang Zhu<sup>1</sup>, Meng Chu<sup>2</sup>, Zhao Wang<sup>3</sup>, Yitong Wang<sup>3</sup>, Changsheng Lu<sup>2</sup>, Wenbo Li<sup>1</sup>, Bei Yu<sup>1</sup>, Jiaya Jia<sup>2</sup></p>
+      <p><span>Bin Xia<sup>1</sup></span>, <span>Jian Wang<sup>2</sup></span>, <span>Jiehui Huang<sup>2</sup></span>, <span>Wenhu Zhang<sup>2</sup></span>, <span>Chengyao Wang<sup>1</sup></span>, <span>Sitong Wu<sup>1</sup></span>, <span>Mingkang Zhu<sup>1</sup></span>, <span>Meng Chu<sup>2</sup></span>, <span>Zhao Wang<sup>3</sup></span>, <span>Yitong Wang<sup>3</sup></span>, <span>Changsheng Lu<sup>2</sup></span>, <span>Wenbo Li<sup>1</sup></span>, <span>Bei Yu<sup>1</sup></span>, <span>Jiaya Jia<sup>2</sup></span></p>
       <p><sup>1</sup> CUHK &nbsp; <sup>2</sup> HKUST &nbsp; <sup>3</sup> ByteDance Inc.</p>
     </div>
 
     <section class="shell motivation" id="motivation" aria-labelledby="motivation-title">
       <h2 id="motivation-title">Motivation</h2>
-      <p>A brief can tell you what a design needs to say while leaving its visual direction open. Once a model generates a flat image, changing the typography or moving a single element becomes difficult. DesignX recommends a starting point and reconstructs the finished design as editable layers.</p>
+      <p>A brief can tell you what to say without showing you how it should look. DesignX recommends templates that fit the brief and adapts a selected reference. It then turns the flat image into text, vector shapes, and image layers you can edit independently.</p>
     </section>
 
     <section class="shell section results" id="results" aria-labelledby="results-title">
       <span id="downloads" class="anchor-alias" aria-hidden="true"></span>
       <div class="section-heading">
         <h2 id="results-title">Visual comparisons</h2>
-        <p>Compare designs for the same brief. Select an image to inspect it at full resolution, or download the PowerPoint from its result card.</p>
+        <p>Compare different responses to the same brief. Open an image for a closer look or download the editable slides.</p>
       </div>
       <div class="tab-list" id="visual-tabs" role="tablist" aria-label="Visual comparison cases"></div>
       <div class="case-panel" id="visual-panel" role="tabpanel" tabindex="0">
@@ -89,12 +98,12 @@
     <section class="shell section evaluation" id="evaluation" aria-labelledby="evaluation-title">
       <div class="section-heading">
         <h2 id="evaluation-title">Quantitative results</h2>
-        <p>DesignX received more favorable design judgments than either baseline. On the 150-image decomposition benchmark, it recovered the most valid layers and achieved the lowest LPIPS.</p>
+        <p>Raters preferred DesignX more often than either baseline. Across 150 images, DesignX recovered the most valid layers and achieved the lowest LPIPS.</p>
       </div>
       <div class="evaluation-grid">
         <article class="metric-card" aria-labelledby="preference-title">
           <h3 id="preference-title">Human preference</h3>
-          <p>Five raters per prompt gave 2,500 judgments for the GPT-Image-2 comparison. The Astra comparison followed the same protocol.</p>
+          <p>Five raters per prompt gave 2,500 judgments in the GPT-Image-2 comparison. The Astra comparison used the same protocol.</p>
           <div class="preference">
             <h4>Reference-guided DesignX vs. prompt-only GPT-Image-2</h4>
             <div class="preference-bar" aria-hidden="true" style="--designx:49.9%; --similar:43%; --baseline:7.1%"><span></span><span></span><span></span></div>
@@ -135,7 +144,7 @@
       <section class="shell section method" id="method" aria-labelledby="method-title">
         <div class="section-heading">
           <h2 id="method-title">How DesignX works</h2>
-          <p id="method-intro">DesignX combines a recommendation-based visual design agent with a raster decomposition system.</p>
+          <p id="method-intro">A design agent recommends a reference and generates an image. A second system separates that image into editable layers.</p>
         </div>
         <ol class="workflow">
           <li><h3>Catalog design templates</h3><p>Index the template library by design type, scenario, subject, visual style, and other attributes.</p></li>
@@ -146,7 +155,7 @@
           <a class="paper-image" href="assets/paper/designx-method.pdf" target="_blank" rel="noopener" aria-label="Open the original DesignX method PDF in a new tab">
             <img src="assets/designx-method.webp?v=hd" srcset="assets/designx-method.webp?v=hd 1500w, assets/paper/designx-method-3000.webp 3000w" sizes="(min-width: 1316px) 1220px, (min-width: 1021px) calc(100vw - 96px), (min-width: 761px) calc(100vw - 60px), calc(100vw - 36px)" width="1500" height="1078" loading="lazy" alt="Paper figure showing template cataloging and recommendation, preference memory, raster decomposition, RGBA diffusion, and text attribute prediction">
           </a>
-          <figcaption><span>DesignX pipeline from the manuscript.</span> <a href="assets/paper/designx-method.pdf" target="_blank" rel="noopener">Open original PDF</a></figcaption>
+          <figcaption><span>From template selection to editable layers.</span> <a href="assets/paper/designx-method.pdf" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <dl class="benchmark" aria-label="Library and evaluation scope">
           <div><dt>Curated templates</dt><dd>33,354</dd></div>
@@ -160,57 +169,63 @@
     <section class="shell section templates" id="templates" aria-labelledby="templates-title">
       <div class="section-heading">
         <h2 id="templates-title">Template examples</h2>
-        <p>Twelve examples from the DesignX template library, each representing a different design category.</p>
+        <p>Explore twelve categories from the DesignX library. Select a template to see it at full size.</p>
       </div>
       <div class="template-grid">
-        <figure>
-          <a href="assets/library/full/sow-joy.webp" class="enlarge-figure" data-title="Poster"><img src="assets/library/sow-joy.webp" width="960" height="960" loading="lazy" decoding="async" alt="Navy botanical poster with bold white typography and a yellow black-eyed Susan illustration"></a>
-          <figcaption>Poster</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement"><img src="assets/library/day-tide.webp" width="960" height="960" loading="lazy" decoding="async" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
-          <figcaption>Advertisement</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/ferine.webp" class="enlarge-figure" data-title="Magazine cover"><img src="assets/library/ferine.webp" width="640" height="960" loading="lazy" decoding="async" alt="FERINE fashion magazine cover with a fox in a burgundy suit"></a>
-          <figcaption>Magazine cover</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/tea-and-tales.webp" class="enlarge-figure" data-title="Invitation card"><img src="assets/library/tea-and-tales.webp" width="549" height="960" loading="lazy" decoding="async" alt="Cream Tea and Tales afternoon invitation with red line art and a decorative border"></a>
-          <figcaption>Invitation card</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface"><img src="assets/library/packet-path.webp" width="960" height="720" loading="lazy" decoding="async" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
-          <figcaption>Web interface</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/cafe-food.webp" class="enlarge-figure" data-title="Menu"><img src="assets/library/cafe-food.webp" width="679" height="960" loading="lazy" decoding="async" alt="Burgundy café menu with two cream panels for food and coffee"></a>
-          <figcaption>Menu</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/kyoto-city.webp" class="enlarge-figure" data-title="Brochure"><img src="assets/library/kyoto-city.webp" width="960" height="640" loading="lazy" decoding="async" alt="Kyoto travel brochure overlaying bold white lettering on a mountain landscape"></a>
-          <figcaption>Brochure</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/marie-curie.webp" class="enlarge-figure" data-title="Infographic"><img src="assets/library/marie-curie.webp" width="960" height="640" loading="lazy" decoding="async" alt="Illustrated Marie Curie infographic with a blue portrait and red annotations"></a>
-          <figcaption>Infographic</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/huangshan.webp" class="enlarge-figure" data-title="Presentation"><img src="assets/library/huangshan.webp" width="960" height="540" loading="lazy" decoding="async" alt="Huangshan presentation cover with misty mountains painted in an ink-wash style"></a>
-          <figcaption>Presentation</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/apple-harvest.webp" class="enlarge-figure" data-title="Photo collage"><img src="assets/library/apple-harvest.webp" width="960" height="768" loading="lazy" decoding="async" alt="Autumn apple harvest collage with curved panels of orchard and kitchen photographs"></a>
-          <figcaption>Photo collage</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/lemon-zest.webp" class="enlarge-figure" data-title="Packaging design"><img src="assets/library/lemon-zest.webp" width="960" height="612" loading="lazy" decoding="async" alt="Dried lemon zest carton artwork shown as a flat packaging layout"></a>
-          <figcaption>Packaging design</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/library/full/still-palm.webp" class="enlarge-figure" data-title="Architectural visualization"><img src="assets/library/still-palm.webp" width="960" height="519" loading="lazy" decoding="async" alt="Sunlit meditation retreat interior with tall arches and a violet feature wall"></a>
-          <figcaption>Architectural visualization</figcaption>
-        </figure>
+        <div class="template-row">
+          <figure style="--ratio: 960 / 960">
+            <a href="assets/library/full/sow-joy.webp" class="enlarge-figure" data-title="Poster"><img src="assets/library/sow-joy.webp" width="960" height="960" loading="lazy" decoding="async" alt="Navy botanical poster with bold white typography and a yellow black-eyed Susan illustration"></a>
+            <figcaption>Poster</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 640">
+            <a href="assets/library/full/kyoto-city.webp" class="enlarge-figure" data-title="Brochure"><img src="assets/library/kyoto-city.webp" width="960" height="640" loading="lazy" decoding="async" alt="Kyoto travel brochure overlaying bold white lettering on a mountain landscape"></a>
+            <figcaption>Brochure</figcaption>
+          </figure>
+          <figure style="--ratio: 640 / 960">
+            <a href="assets/library/full/ferine.webp" class="enlarge-figure" data-title="Magazine cover"><img src="assets/library/ferine.webp" width="640" height="960" loading="lazy" decoding="async" alt="FERINE fashion magazine cover with a fox in a burgundy suit"></a>
+            <figcaption>Magazine cover</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 519">
+            <a href="assets/library/full/still-palm.webp" class="enlarge-figure" data-title="Architectural visualization"><img src="assets/library/still-palm.webp" width="960" height="519" loading="lazy" decoding="async" alt="Sunlit meditation retreat interior with tall arches and a violet feature wall"></a>
+            <figcaption>Architectural visualization</figcaption>
+          </figure>
+        </div>
+        <div class="template-row">
+          <figure style="--ratio: 960 / 640">
+            <a href="assets/library/full/marie-curie.webp" class="enlarge-figure" data-title="Infographic"><img src="assets/library/marie-curie.webp" width="960" height="640" loading="lazy" decoding="async" alt="Illustrated Marie Curie infographic with a blue portrait and red annotations"></a>
+            <figcaption>Infographic</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 960">
+            <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement"><img src="assets/library/day-tide.webp" width="960" height="960" loading="lazy" decoding="async" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
+            <figcaption>Advertisement</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 540">
+            <a href="assets/library/full/huangshan.webp" class="enlarge-figure" data-title="Presentation"><img src="assets/library/huangshan.webp" width="960" height="540" loading="lazy" decoding="async" alt="Huangshan presentation cover with misty mountains painted in an ink-wash style"></a>
+            <figcaption>Presentation</figcaption>
+          </figure>
+          <figure style="--ratio: 549 / 960">
+            <a href="assets/library/full/tea-and-tales.webp" class="enlarge-figure" data-title="Invitation card"><img src="assets/library/tea-and-tales.webp" width="549" height="960" loading="lazy" decoding="async" alt="Cream Tea and Tales afternoon invitation with red line art and a decorative border"></a>
+            <figcaption>Invitation card</figcaption>
+          </figure>
+        </div>
+        <div class="template-row">
+          <figure style="--ratio: 679 / 960">
+            <a href="assets/library/full/cafe-food.webp" class="enlarge-figure" data-title="Menu"><img src="assets/library/cafe-food.webp" width="679" height="960" loading="lazy" decoding="async" alt="Burgundy café menu with two cream panels for food and coffee"></a>
+            <figcaption>Menu</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 720">
+            <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface"><img src="assets/library/packet-path.webp" width="960" height="720" loading="lazy" decoding="async" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
+            <figcaption>Web interface</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 768">
+            <a href="assets/library/full/apple-harvest.webp" class="enlarge-figure" data-title="Photo collage"><img src="assets/library/apple-harvest.webp" width="960" height="768" loading="lazy" decoding="async" alt="Autumn apple harvest collage with curved panels of orchard and kitchen photographs"></a>
+            <figcaption>Photo collage</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 612">
+            <a href="assets/library/full/lemon-zest.webp" class="enlarge-figure" data-title="Packaging design"><img src="assets/library/lemon-zest.webp" width="960" height="612" loading="lazy" decoding="async" alt="Dried lemon zest carton artwork shown as a flat packaging layout"></a>
+            <figcaption>Packaging design</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -227,7 +242,7 @@
         <a class="paper-image" href="assets/paper/designx-paper-gallery.pdf" target="_blank" rel="noopener" aria-label="Open the original design decomposition gallery PDF in a new tab">
           <img src="assets/designx-paper-gallery.webp?v=hd" srcset="assets/designx-paper-gallery.webp?v=hd 1500w, assets/paper/designx-paper-gallery-3000.webp 3000w" sizes="(min-width: 1316px) 1220px, (min-width: 1021px) calc(100vw - 96px), (min-width: 761px) calc(100vw - 60px), calc(100vw - 36px)" width="1500" height="1191" loading="lazy" alt="Six paper examples comparing complete designs with their separated image, text, and vector elements">
         </a>
-        <figcaption><span>Original designs are outlined in red. The surrounding panels show their separated elements.</span> <a href="assets/paper/designx-paper-gallery.pdf" target="_blank" rel="noopener">Open original PDF</a></figcaption>
+        <figcaption><span>Original designs are outlined in red. The surrounding panels show their separated elements.</span> <a href="assets/paper/designx-paper-gallery.pdf" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </section>
 
@@ -245,8 +260,8 @@
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <a class="brand" href="#top" aria-label="DesignX, back to top"><img src="assets/DesignX-Logo.svg" width="36" height="36" alt="">DesignX</a>
-      <a href="#top">Back to top</a>
+      <a class="brand" href="#top" aria-label="DesignX, back to top"><img src="assets/DesignX-Logo.svg" width="40" height="40" alt="">DesignX</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 

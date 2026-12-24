@@ -67,6 +67,46 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 
+function setUpShowcase() {
+  const strip = document.querySelector("#featured-templates");
+  const previous = document.querySelector(".strip-control.previous");
+  const next = document.querySelector(".strip-control.next");
+  const items = [...strip.children];
+
+  function updateControls() {
+    const end = strip.scrollWidth - strip.clientWidth;
+    previous.hidden = strip.scrollLeft <= 1;
+    next.hidden = strip.scrollLeft >= end - 1;
+  }
+
+  function offset(item) {
+    return item.offsetLeft + (item.offsetWidth - strip.clientWidth) / 2;
+  }
+
+  function step(direction) {
+    const sequence = direction > 0 ? items : [...items].reverse();
+    const target = sequence.find(item => (offset(item) - strip.scrollLeft) * direction > 2);
+    if (target) strip.scrollTo({ left: offset(target) });
+  }
+
+  // The images declare their dimensions so we can center the strip before they load.
+  strip.scrollTo({ left: offset(items[window.innerWidth <= 760 ? 2 : 3]), behavior: "instant" });
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  strip.addEventListener("keydown", event => {
+    if (event.target !== strip) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
+  strip.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  updateControls();
+}
+
+setUpShowcase();
+
 function createPowerPointControl(id, context) {
   const link = document.createElement("a");
   link.className = "download-control";
@@ -85,6 +125,7 @@ const dialogDownload = document.querySelector("#lightbox-download");
 
 function showPreview(title, imagePath, downloadPath, downloadLabel) {
   dialogTitle.textContent = title;
+  dialogImage.removeAttribute("src");
   dialogImage.src = imagePath;
   dialogImage.alt = title;
   dialogOriginal.href = imagePath;
@@ -112,6 +153,7 @@ dialog.addEventListener("click", (event) => {
 });
 
 function renderGallery(container, selectedCase, views, format) {
+  container.dataset.example = selectedCase.id;
   const cards = views.map((view) => {
     const stem = `assets/${selectedCase.id}-${view.id}`;
     const previewPath = `${stem}.webp?v=hd`;
