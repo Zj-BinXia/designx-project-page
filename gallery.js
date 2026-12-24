@@ -90,7 +90,8 @@ function setUpShowcase() {
   }
 
   // The images declare their dimensions so we can center the strip before they load.
-  strip.scrollTo({ left: offset(items[window.innerWidth <= 760 ? 2 : 3]), behavior: "instant" });
+  const center = Math.floor(items.length / 2);
+  strip.scrollTo({ left: offset(items[window.innerWidth <= 760 ? center - 1 : center]), behavior: "instant" });
   previous.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   strip.addEventListener("keydown", event => {
@@ -122,6 +123,11 @@ const dialogTitle = document.querySelector("#lightbox-title");
 const dialogImage = document.querySelector("#lightbox-img");
 const dialogOriginal = document.querySelector("#lightbox-original");
 const dialogDownload = document.querySelector("#lightbox-download");
+const dialogTemplate = document.querySelector("#lightbox-template");
+// Reuse the grid's download paths when a template also appears in the opening strip.
+const templateBundles = new Map(
+  Array.from(document.querySelectorAll("a[data-bundle]"), link => [link.href, link.dataset.bundle])
+);
 
 function showPreview(title, imagePath, downloadPath, downloadLabel) {
   dialogTitle.textContent = title;
@@ -131,6 +137,14 @@ function showPreview(title, imagePath, downloadPath, downloadLabel) {
   dialogOriginal.href = imagePath;
   dialogDownload.href = downloadPath;
   dialogDownload.textContent = downloadLabel;
+  const bundle = templateBundles.get(imagePath);
+  dialogTemplate.hidden = !bundle;
+  dialogDownload.classList.toggle("button-primary", !bundle);
+  if (bundle) {
+    dialogTemplate.href = `https://huggingface.co/datasets/AIXIO/DesignX/resolve/main/${bundle}?download=true`;
+  } else {
+    dialogTemplate.removeAttribute("href");
+  }
   dialog.showModal();
 }
 
@@ -138,7 +152,8 @@ document.querySelectorAll(".enlarge-figure").forEach((figure) => {
   figure.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    showPreview(figure.dataset.title, figure.href, figure.href, "Download image");
+    showPreview(figure.dataset.title, figure.href, figure.href, "Save image");
+    dialogImage.alt = figure.querySelector("img").alt;
   });
 });
 
