@@ -11,8 +11,8 @@
   <title>DesignX: Coding and Generation for Recommendation-Based Visual Design</title>
   <link rel="icon" href="assets/DesignX-Logo.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=library-2">
-  <script src="gallery.js?v=library-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=loop-1">
+  <script src="gallery.js?v=loop-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,20 +40,16 @@
       </div>
       <figure class="showcase">
         <div class="strip-frame">
-          <div class="strip" id="featured-templates" role="group" aria-label="Selected design templates" tabindex="0">
+          <div class="strip" id="featured-templates" role="group" aria-roledescription="carousel" aria-label="Featured templates" tabindex="0">
             <a href="assets/library/full/marie-curie.webp" class="enlarge-figure" data-title="Infographic"><img src="assets/library/marie-curie.webp" width="960" height="640" loading="lazy" decoding="async" alt="Illustrated Marie Curie infographic with a blue portrait and red annotations"></a>
-            <a href="assets/library/full/saturn-calling.webp" class="enlarge-figure" data-title="Postcard"><img src="assets/library/saturn-calling.webp" width="640" height="960" loading="lazy" decoding="async" alt="Saturn Calling travel postcard with a golden planet, flying saucers and a telescope"></a>
-            <a href="assets/library/full/mend.webp" class="enlarge-figure" data-title="Business card"><img src="assets/library/mend.webp" width="960" height="640" alt="Red and white MEND business cards arranged on black metal springs"></a>
             <a href="assets/library/full/kyoto-city.webp" class="enlarge-figure" data-title="Brochure"><img src="assets/library/kyoto-city.webp" width="960" height="640" alt="Kyoto travel brochure overlaying bold white lettering on a mountain landscape"></a>
             <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement"><img src="assets/library/day-tide.webp" width="960" height="960" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
             <a href="assets/library/full/ferine.webp" class="enlarge-figure" data-title="Magazine cover"><img src="assets/library/ferine.webp" width="640" height="960" alt="FERINE fashion magazine cover with a fox in a burgundy suit"></a>
-            <a href="assets/library/full/sow-joy.webp" class="enlarge-figure" data-title="Poster"><img src="assets/library/sow-joy.webp" width="960" height="960" alt="Navy botanical poster with bold white typography and a yellow black-eyed Susan illustration"></a>
-            <a href="assets/library/full/last-stop.webp" class="enlarge-figure" data-title="Music cover"><img src="assets/library/last-stop.webp" width="960" height="960" alt="After the Last Stop in purple pixel art with a glowing tram reflected in the river"></a>
-            <a href="assets/library/full/tea-and-tales.webp" class="enlarge-figure" data-title="Invitation card"><img src="assets/library/tea-and-tales.webp" width="549" height="960" alt="Cream Tea and Tales afternoon invitation with red line art and a decorative border"></a>
-            <a href="assets/library/full/apple-harvest.webp" class="enlarge-figure" data-title="Photo collage"><img src="assets/library/apple-harvest.webp" width="960" height="768" loading="lazy" decoding="async" alt="Autumn apple harvest collage with curved panels of orchard and kitchen photographs"></a>
-            <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface"><img src="assets/library/packet-path.webp" width="960" height="720" loading="lazy" decoding="async" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
-            <a href="assets/library/full/reed.webp" class="enlarge-figure" data-title="Album cover"><img src="assets/library/reed.webp" width="960" height="960" loading="lazy" decoding="async" alt="REED jazz album cover with an ink illustration of a saxophonist at dusk"></a>
-            <a href="assets/library/full/amsterdam.webp" class="enlarge-figure" data-title="Brochure"><img src="assets/library/amsterdam.webp" width="960" height="640" loading="lazy" decoding="async" alt="Three-panel guide to the Amsterdam canals with illustrated gabled houses and a tour boat"></a>
+            <a href="assets/library/full/surface-study.webp" class="enlarge-figure" data-title="Video thumbnail"><img src="assets/library/surface-study.webp" width="960" height="540" alt="Surface Study thumbnail with blue and violet 3D rings, spheres and rippled surfaces"></a>
+            <a href="assets/library/full/luna-moth.webp" class="enlarge-figure" data-title="Collectible card"><img src="assets/library/luna-moth.webp" width="640" height="960" alt="A pale green luna moth in an ornate gold frame with stars and colorful gemstones"></a>
+            <a href="assets/library/full/sunset-strings.webp" class="enlarge-figure" data-title="Playlist cover"><img src="assets/library/sunset-strings.webp" width="960" height="960" alt="Sunset Strings cover with an acoustic guitarist on a palm-lined beach in coral evening light"></a>
+            <a href="assets/library/full/moon-watch.webp" class="enlarge-figure" data-title="Flyer"><img src="assets/library/moon-watch.webp" width="960" height="640" alt="Three-panel Moon Watch Lab flyer with bold yellow, red and blue comic book lettering"></a>
+            <a href="assets/library/full/tea-and-tales.webp" class="enlarge-figure" data-title="Invitation card"><img src="assets/library/tea-and-tales.webp" width="549" height="960" loading="lazy" decoding="async" alt="Cream Tea and Tales afternoon invitation with red line art and a decorative border"></a>
           </div>
           <button type="button" class="strip-control previous" aria-controls="featured-templates" aria-label="Previous template" hidden>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
@@ -63,7 +59,13 @@
           </button>
         </div>
         <figcaption>
-          <a href="https://huggingface.co/spaces/AIXIO/DesignX-Template-Gallery" target="_blank" rel="noopener">Browse templates online <span aria-hidden="true">↗</span></a>
+          <a href="https://huggingface.co/spaces/AIXIO/DesignX-Template-Gallery" target="_blank" rel="noopener">Online gallery <span aria-hidden="true">↗</span></a>
+          <button type="button" class="strip-toggle" aria-controls="featured-templates" aria-label="Pause carousel" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause-icon" d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z"/>
+              <path class="play-icon" d="M4 2v12l10-6z"/>
+            </svg>
+          </button>
           <a href="https://huggingface.co/datasets/AIXIO/DesignX" target="_blank" rel="noopener">Hugging Face dataset <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
@@ -181,7 +183,7 @@
       <div class="section-heading">
         <div>
           <h2 id="templates-title">Template library</h2>
-          <p>Select a design to preview it or download the template files.</p>
+          <p>Explore 40 designs. Select one to preview it or download its files.</p>
         </div>
         <div class="actions">
           <a class="button button-primary" href="https://huggingface.co/spaces/AIXIO/DesignX-Template-Gallery" target="_blank" rel="noopener">
@@ -214,6 +216,24 @@
           </figure>
         </div>
         <div class="template-row">
+          <figure style="--ratio: 960 / 540">
+            <a href="assets/library/full/surface-study.webp" class="enlarge-figure" data-title="Video thumbnail" data-bundle="shards/2/bundles/tpl-2caf84e5b8ded365f554.zip"><img src="assets/library/surface-study.webp" width="960" height="540" loading="lazy" decoding="async" alt="Surface Study thumbnail with blue and violet 3D rings, spheres and rippled surfaces"></a>
+            <figcaption>Video thumbnail</figcaption>
+          </figure>
+          <figure style="--ratio: 640 / 960">
+            <a href="assets/library/full/luna-moth.webp" class="enlarge-figure" data-title="Collectible card" data-bundle="shards/4/bundles/tpl-858b6732d06ebaaf4ea8.zip"><img src="assets/library/luna-moth.webp" width="640" height="960" loading="lazy" decoding="async" alt="A pale green luna moth in an ornate gold frame with stars and colorful gemstones"></a>
+            <figcaption>Collectible card</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 960">
+            <a href="assets/library/full/sunset-strings.webp" class="enlarge-figure" data-title="Playlist cover" data-bundle="shards/6/bundles/tpl-cfda9412378a3bd5bd52.zip"><img src="assets/library/sunset-strings.webp" width="960" height="960" loading="lazy" decoding="async" alt="Sunset Strings cover with an acoustic guitarist on a palm-lined beach in coral evening light"></a>
+            <figcaption>Playlist cover</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 540">
+            <a href="assets/library/full/happy-playtime.webp" class="enlarge-figure" data-title="Social media graphic" data-bundle="shards/10/bundles/tpl-d4b43142c8a67bd8d83d.zip"><img src="assets/library/happy-playtime.webp" width="960" height="540" loading="lazy" decoding="async" alt="Happy Playtime graphic with blue and white dogs playing on a lime green field"></a>
+            <figcaption>Social media graphic</figcaption>
+          </figure>
+        </div>
+        <div class="template-row">
           <figure style="--ratio: 960 / 640">
             <a href="assets/library/full/amsterdam.webp" class="enlarge-figure" data-title="Brochure" data-bundle="shards/4/bundles/tpl-88ed4395b937c0acf23e.zip"><img src="assets/library/amsterdam.webp" width="960" height="640" loading="lazy" decoding="async" alt="Three-panel guide to the Amsterdam canals with illustrated gabled houses and a tour boat"></a>
             <figcaption>Brochure</figcaption>
@@ -232,30 +252,48 @@
           </figure>
         </div>
         <div class="template-row">
-          <figure style="--ratio: 640 / 960">
-            <a href="assets/library/full/iris-vale.webp" class="enlarge-figure" data-title="Character sheet" data-bundle="shards/4/bundles/tpl-5e95c086ecd7f73a928d.zip"><img src="assets/library/iris-vale.webp" width="640" height="960" loading="lazy" decoding="async" alt="Illustrated field notes showing coastal ecologist Iris Vale, her expressions and her equipment"></a>
-            <figcaption>Character sheet</figcaption>
-          </figure>
-          <figure style="--ratio: 960 / 720">
-            <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface" data-bundle="shards/10/bundles/tpl-559c690a1d2ad80d4244.zip"><img src="assets/library/packet-path.webp" width="960" height="720" loading="lazy" decoding="async" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
-            <figcaption>Web interface</figcaption>
-          </figure>
           <figure style="--ratio: 960 / 960">
-            <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement" data-bundle="shards/3/bundles/tpl-98851765dd3a4c2226f0.zip"><img src="assets/library/day-tide.webp" width="960" height="960" loading="lazy" decoding="async" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
-            <figcaption>Advertisement</figcaption>
+            <a href="assets/library/full/moonlit-social.webp" class="enlarge-figure" data-title="Event ticket" data-bundle="shards/3/bundles/tpl-3eb628bdf6e263ccdc26.zip"><img src="assets/library/moonlit-social.webp" width="960" height="960" loading="lazy" decoding="async" alt="Two Moonlit Social costume night tickets in orange and navy with owls and bats"></a>
+            <figcaption>Event ticket</figcaption>
           </figure>
-          <figure style="--ratio: 960 / 640">
-            <a href="assets/library/full/voyager.webp" class="enlarge-figure" data-title="Infographic" data-bundle="shards/5/bundles/tpl-5641eda5eda3c1716625.zip"><img src="assets/library/voyager.webp" width="960" height="640" loading="lazy" decoding="async" alt="Vintage Voyager 2 science chart with a detailed spacecraft drawing and a timeline of its planetary encounters"></a>
-            <figcaption>Infographic</figcaption>
+          <figure style="--ratio: 960 / 768">
+            <a href="assets/library/full/lake-bled.webp" class="enlarge-figure" data-title="Book cover" data-bundle="shards/4/bundles/tpl-4eb6359a547c19afb56f.zip"><img src="assets/library/lake-bled.webp" width="960" height="768" loading="lazy" decoding="async" alt="Slowly Lake Bled book cover with a pink sky reflected in the lake around a small island church"></a>
+            <figcaption>Book cover</figcaption>
+          </figure>
+          <figure style="--ratio: 640 / 960">
+            <a href="assets/library/full/raven-notes.webp" class="enlarge-figure" data-title="Zine cover" data-bundle="shards/10/bundles/tpl-c1eb08649b4402a5533e.zip"><img src="assets/library/raven-notes.webp" width="640" height="960" loading="lazy" decoding="async" alt="Raven Notes cover with a detailed black bird and acorn beneath a textured yellow title"></a>
+            <figcaption>Zine cover</figcaption>
+          </figure>
+          <figure style="--ratio: 960 / 540">
+            <a href="assets/library/full/birthday-cake.webp" class="enlarge-figure" data-title="Greeting card" data-bundle="shards/5/bundles/tpl-695a05522b3f03e74501.zip"><img src="assets/library/birthday-cake.webp" width="960" height="540" loading="lazy" decoding="async" alt="A pink and yellow birthday cake against an orange background with white Happy Birthday lettering"></a>
+            <figcaption>Greeting card</figcaption>
           </figure>
         </div>
       </div>
       <details class="more-templates">
         <summary class="button">
-          <span>Show 12 more templates</span><span>Show fewer templates</span>
+          <span>Show 24 more templates</span><span>Show fewer templates</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </summary>
         <div class="template-grid">
+          <div class="template-row">
+            <figure style="--ratio: 640 / 960">
+              <a href="assets/library/full/iris-vale.webp" class="enlarge-figure" data-title="Character sheet" data-bundle="shards/4/bundles/tpl-5e95c086ecd7f73a928d.zip"><img src="assets/library/iris-vale.webp" width="640" height="960" loading="lazy" decoding="async" alt="Illustrated field notes showing coastal ecologist Iris Vale, her expressions and her equipment"></a>
+              <figcaption>Character sheet</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 720">
+              <a href="assets/library/full/packet-path.webp" class="enlarge-figure" data-title="Web interface" data-bundle="shards/10/bundles/tpl-559c690a1d2ad80d4244.zip"><img src="assets/library/packet-path.webp" width="960" height="720" loading="lazy" decoding="async" alt="Packet Path webpage with a purple waveform above a dark hero section"></a>
+              <figcaption>Web interface</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 960">
+              <a href="assets/library/full/day-tide.webp" class="enlarge-figure" data-title="Advertisement" data-bundle="shards/3/bundles/tpl-98851765dd3a4c2226f0.zip"><img src="assets/library/day-tide.webp" width="960" height="960" loading="lazy" decoding="async" alt="Day Tide pink grapefruit sparkling water advertisement with a bright yellow backdrop"></a>
+              <figcaption>Advertisement</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 640">
+              <a href="assets/library/full/voyager.webp" class="enlarge-figure" data-title="Infographic" data-bundle="shards/5/bundles/tpl-5641eda5eda3c1716625.zip"><img src="assets/library/voyager.webp" width="960" height="640" loading="lazy" decoding="async" alt="Vintage Voyager 2 science chart with a detailed spacecraft drawing and a timeline of its planetary encounters"></a>
+              <figcaption>Infographic</figcaption>
+            </figure>
+          </div>
           <div class="template-row">
             <figure style="--ratio: 960 / 540">
               <a href="assets/library/full/ride-smart.webp" class="enlarge-figure" data-title="Banner" data-bundle="shards/3/bundles/tpl-f45f077943a99f4a2f65.zip"><img src="assets/library/ride-smart.webp" width="960" height="540" loading="lazy" decoding="async" alt="Four cyclists on a tree-lined road beside bold yellow and white lettering"></a>
@@ -275,6 +313,24 @@
             </figure>
           </div>
           <div class="template-row">
+            <figure style="--ratio: 960 / 540">
+              <a href="assets/library/full/weekend-baking.webp" class="enlarge-figure" data-title="Newsletter cover" data-bundle="shards/2/bundles/tpl-2ca008fd2e2c3dfec3cc.zip"><img src="assets/library/weekend-baking.webp" width="960" height="540" loading="lazy" decoding="async" alt="Weekend Baking in brown brush lettering beside watercolor loaves of fresh bread"></a>
+              <figcaption>Newsletter cover</figcaption>
+            </figure>
+            <figure style="--ratio: 540 / 960">
+              <a href="assets/library/full/steepi.webp" class="enlarge-figure" data-title="Brand identity" data-bundle="shards/1/bundles/tpl-0955a46d4b8a3411e70a.zip"><img src="assets/library/steepi.webp" width="540" height="960" loading="lazy" decoding="async" alt="Steepi tea branding in peach and navy across a tote bag, stickers, cans and tea pouches"></a>
+              <figcaption>Brand identity</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 640">
+              <a href="assets/library/full/moon-watch.webp" class="enlarge-figure" data-title="Flyer" data-bundle="shards/5/bundles/tpl-e481be146579bacdc452.zip"><img src="assets/library/moon-watch.webp" width="960" height="640" loading="lazy" decoding="async" alt="Three-panel Moon Watch Lab flyer with bold yellow, red and blue comic book lettering"></a>
+              <figcaption>Flyer</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 540">
+              <a href="assets/library/full/tidal-form.webp" class="enlarge-figure" data-title="Exhibition board" data-bundle="shards/5/bundles/tpl-be55f78b2c79068a142e.zip"><img src="assets/library/tidal-form.webp" width="960" height="540" loading="lazy" decoding="async" alt="Tidal Form exhibition identity board with teal logo variations, construction lines and color swatches"></a>
+              <figcaption>Exhibition board</figcaption>
+            </figure>
+          </div>
+          <div class="template-row">
             <figure style="--ratio: 960 / 960">
               <a href="assets/library/full/reed.webp" class="enlarge-figure" data-title="Album cover" data-bundle="shards/4/bundles/tpl-4d39e9be64743fe3e02c.zip"><img src="assets/library/reed.webp" width="960" height="960" loading="lazy" decoding="async" alt="REED jazz album cover with an ink illustration of a saxophonist at dusk"></a>
               <figcaption>Album cover</figcaption>
@@ -290,6 +346,24 @@
             <figure style="--ratio: 960 / 596">
               <a href="assets/library/full/form-studies.webp" class="enlarge-figure" data-title="Portfolio cover" data-bundle="shards/3/bundles/tpl-38e154fb68397469e2ec.zip"><img src="assets/library/form-studies.webp" width="960" height="596" loading="lazy" decoding="async" alt="Geometric line studies on blue, orange, cream and lime panels"></a>
               <figcaption>Portfolio cover</figcaption>
+            </figure>
+          </div>
+          <div class="template-row">
+            <figure style="--ratio: 640 / 960">
+              <a href="assets/library/full/tire-levers.webp" class="enlarge-figure" data-title="Packaging mockup" data-bundle="shards/2/bundles/tpl-23c6c4893ccf70cf3dcc.zip"><img src="assets/library/tire-levers.webp" width="640" height="960" loading="lazy" decoding="async" alt="Yellow bicycle tire levers with retro comic instructions printed on the backing card"></a>
+              <figcaption>Packaging mockup</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 540">
+              <a href="assets/library/full/apollo.webp" class="enlarge-figure" data-title="Title graphic" data-bundle="shards/2/bundles/tpl-21170b86b1cc0451dca7.zip"><img src="assets/library/apollo.webp" width="960" height="540" loading="lazy" decoding="async" alt="Crimson Apollo title graphic with an astronaut, a launch tower and the lunar lander"></a>
+              <figcaption>Title graphic</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 960">
+              <a href="assets/library/full/strawberry-jam.webp" class="enlarge-figure" data-title="Product label" data-bundle="shards/10/bundles/tpl-522747fabd23119adb0c.zip"><img src="assets/library/strawberry-jam.webp" width="960" height="960" loading="lazy" decoding="async" alt="Illustrated strawberry jam label with a red pot framed by leaves and berries"></a>
+              <figcaption>Product label</figcaption>
+            </figure>
+            <figure style="--ratio: 960 / 548">
+              <a href="assets/library/full/matcha-moments.webp" class="enlarge-figure" data-title="Stamp card" data-bundle="shards/10/bundles/tpl-71158936ca20402889ed.zip"><img src="assets/library/matcha-moments.webp" width="960" height="548" loading="lazy" decoding="async" alt="Matcha Moments loyalty card with a smiling tea bowl, a whisk and six stamp spaces"></a>
+              <figcaption>Stamp card</figcaption>
             </figure>
           </div>
           <div class="template-row">

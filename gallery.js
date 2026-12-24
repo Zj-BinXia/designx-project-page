@@ -69,41 +69,145 @@ const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/rel
 
 function setUpShowcase() {
   const strip = document.querySelector("#featured-templates");
-  const previous = document.querySelector(".strip-control.previous");
-  const next = document.querySelector(".strip-control.next");
-  const items = [...strip.children];
+  const frame = strip.parentElement;
+  const previous = frame.querySelector(".previous");
+  const next = frame.querySelector(".next");
+  const toggle = document.querySelector(".strip-toggle");
+  const preview = document.querySelector("#lightbox");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-  function updateControls() {
-    const end = strip.scrollWidth - strip.clientWidth;
-    previous.hidden = strip.scrollLeft <= 1;
-    next.hidden = strip.scrollLeft >= end - 1;
+  // Keep the opening selection in the HTML, then include every other design once.
+  const featured = [...strip.children];
+  const seen = new Set(featured.map(item => item.href));
+  for (const link of document.querySelectorAll(".template-grid .enlarge-figure")) {
+    if (!seen.has(link.href)) {
+      strip.append(link.cloneNode(true));
+      seen.add(link.href);
+    }
   }
+  strip.classList.add("looping");
+  previous.hidden = next.hidden = toggle.hidden = false;
 
   function offset(item) {
     return item.offsetLeft + (item.offsetWidth - strip.clientWidth) / 2;
   }
 
-  function step(direction) {
-    const sequence = direction > 0 ? items : [...items].reverse();
-    const target = sequence.find(item => (offset(item) - strip.scrollLeft) * direction > 2);
-    if (target) strip.scrollTo({ left: offset(target) });
+  // Move only offscreen cards. Measure the same visible side before and after
+  // the move so mixed widths and responsive gaps don't produce a jump.
+  function rebalance(left = strip.scrollLeft) {
+    const limit = strip.scrollWidth - strip.clientWidth;
+    if (limit < strip.clientWidth || (left > limit * .1 && left < limit * .9)) return;
+    const items = [...strip.children];
+    const count = Math.floor(items.length / 4);
+    const nearStart = left <= limit * .1;
+    const anchor = items[nearStart ? 0 : count];
+    const before = anchor.getBoundingClientRect().left;
+    if (nearStart) strip.prepend(...items.slice(-count));
+    else strip.append(...items.slice(0, count));
+    strip.scrollLeft += anchor.getBoundingClientRect().left - before;
   }
 
-  // The images declare their dimensions so we can center the strip before they load.
-  const center = Math.floor(items.length / 2);
-  strip.scrollTo({ left: offset(items[window.innerWidth <= 760 ? center - 1 : center]), behavior: "instant" });
+  const initial = Math.floor(featured.length / 2) + (window.innerWidth <= 760 ? 1 : 0);
+  strip.scrollLeft = offset(featured[initial]);
+  rebalance();
+  strip.addEventListener("scroll", () => {
+    // Leave the tab order stable while a keyboard user moves through the links.
+    if (!strip.querySelector("a:focus-visible")) rebalance();
+  }, { passive: true });
+
+  let paused = reduced.matches;
+  let visible = false;
+  let hovering = false;
+  let touching = false;
+  let resumeTimer;
+  let animation;
+  let lastTime;
+  let remainder = 0;
+
+  function advance(now) {
+    const elapsed = Math.max(0, Math.min(64, now - lastTime));
+    lastTime = now;
+    // Carry fractional pixels across frames, including on high-refresh displays.
+    const distance = remainder + elapsed * (strip.clientWidth <= 760 ? .034 : .052);
+    const start = strip.scrollLeft;
+    strip.scrollLeft = start + distance;
+    remainder = distance - (strip.scrollLeft - start);
+    animation = requestAnimationFrame(advance);
+  }
+
+  function syncPlayback() {
+    cancelAnimationFrame(animation);
+    if (paused || !visible || hovering || touching || resumeTimer || preview.open ||
+        document.hidden || frame.querySelector(":focus-visible")) return;
+    rebalance();
+    lastTime = performance.now();
+    animation = requestAnimationFrame(advance);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.toggleAttribute("data-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Play carousel" : "Pause carousel");
+    syncPlayback();
+  }
+
+  function pauseForInteraction() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      resumeTimer = null;
+      syncPlayback();
+    }, 1800);
+    syncPlayback();
+  }
+
+  function step(direction) {
+    pauseForInteraction();
+    rebalance();
+    const items = [...strip.children];
+    if (direction < 0) items.reverse();
+    const target = items.find(item => (offset(item) - strip.scrollLeft) * direction > 2);
+    if (!target) return;
+    // Make room before the smooth scroll, so it is never interrupted mid-step.
+    rebalance(offset(target));
+    if (strip.querySelector("a:focus-visible")) target.focus({ preventScroll: true });
+    strip.scrollTo({ left: offset(target), behavior: reduced.matches ? "instant" : "smooth" });
+  }
+
   previous.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   strip.addEventListener("keydown", event => {
-    if (event.target !== strip) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       step(event.key === "ArrowRight" ? 1 : -1);
     }
   });
-  strip.addEventListener("scroll", updateControls, { passive: true });
-  window.addEventListener("resize", updateControls);
-  updateControls();
+  toggle.addEventListener("click", () => setPaused(!paused));
+  reduced.addEventListener("change", () => setPaused(reduced.matches));
+  frame.addEventListener("pointerenter", event => {
+    hovering = event.pointerType === "mouse";
+    syncPlayback();
+  });
+  frame.addEventListener("pointerleave", () => {
+    hovering = false;
+    syncPlayback();
+  });
+  strip.addEventListener("wheel", pauseForInteraction, { passive: true });
+  for (const type of ["touchstart", "touchend", "touchcancel"]) {
+    strip.addEventListener(type, event => {
+      touching = event.touches.length > 0;
+      pauseForInteraction();
+    }, { passive: true });
+  }
+  frame.addEventListener("focusin", syncPlayback);
+  frame.addEventListener("focusout", () => queueMicrotask(syncPlayback));
+  preview.addEventListener("focusin", syncPlayback);
+  preview.addEventListener("close", syncPlayback);
+  document.addEventListener("visibilitychange", syncPlayback);
+  setPaused(paused);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(strip);
 }
 
 setUpShowcase();
