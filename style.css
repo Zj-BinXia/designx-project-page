@@ -68,14 +68,14 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 
 /* Wordmark and template rail */
 .intro { text-align: center; background: radial-gradient(ellipse 75% 40% at 50% 60%, #f0f2ff 0%, transparent 99%); }
-.intro-body { padding: clamp(38px, 4.4vw, 85px) 16px clamp(32px, 3.4vw, 62px); }
+.intro-body { padding: clamp(18px, 2vw, 44px) 16px clamp(22px, 2vw, 36px); }
 .intro h1 {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .09em;
   padding-right: .075em;
-  font-size: clamp(4.8rem, 9.4vw, 9.5rem);
+  font-size: clamp(4.8rem, 8.2vw, 8rem);
   font-weight: 700;
   line-height: .97;
   letter-spacing: -.076em;
@@ -85,7 +85,28 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 @supports (background-clip: text) {
   .brand-x { background: linear-gradient(165deg, #8b76ff 8%, #3138f8 48%, #0b02ed 88%); background-clip: text; color: transparent; }
 }
-.topic { font-size: clamp(1.33rem, 2.6vw, 2.85rem); font-weight: 500; line-height: 1.13; letter-spacing: -.052em; margin: 1.85rem auto 1.75rem; text-wrap: balance; }
+.topic { font-size: clamp(1.25rem, 2.1vw, 2.18rem); font-weight: 500; line-height: 1.15; letter-spacing: -.045em; margin: 1.4rem auto 0; text-wrap: balance; }
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1000px;
+  margin: clamp(1.5rem, 3.8vh, 2.25rem) auto 1.4rem;
+  list-style: none;
+  padding: 0;
+}
+.highlights li { padding-inline: clamp(.5rem, 1.2vw, 1rem); font-size: clamp(.96rem, 1.8vw, 1.15rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.4; }
+.highlights li + li { border-left: 1px solid #d3d6eb; }
+.highlights strong {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(2rem, 3.1vw, 3.1rem);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin-bottom: .35rem;
+}
+.highlights span { display: block; margin-top: .2rem; text-wrap: balance; font-size: .95rem; font-weight: 400; letter-spacing: -.01em; color: var(--muted); }
+.layers { font-size: 1.1rem; letter-spacing: -.015em; line-height: 1.5; margin: 0 auto 1.55rem; text-wrap: balance; }
+.layers strong { display: block; font-weight: 650; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .project-links .button {
   gap: .5rem;
@@ -361,9 +382,24 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
   .brand img { width: 32px; height: 32px; }
   .header nav { gap: .8rem; }
   .header nav a { font-size: .875rem; }
-  .intro-body { padding: 3rem 12px 2.1rem; }
-  .intro h1 { font-size: min(19.5vw, 5.8rem); }
-  .topic { font-size: clamp(1rem, 5.3vw, 1.6rem); letter-spacing: -.05em; margin: 1.4rem auto 1.5rem; line-height: 1.22; }
+  .intro-body { padding: 1.2rem 12px 1.5rem; }
+  .intro h1 { font-size: min(18vw, 5.8rem); }
+  .topic { font-size: clamp(1rem, 5vw, 1.55rem); margin-top: 1.15rem; line-height: 1.22; }
+  .highlights { max-width: 27rem; margin: 1.3rem auto 1rem; grid-template-columns: 1fr; }
+  .highlights li {
+    display: grid;
+    grid-template-columns: 25% 1fr;
+    column-gap: .9rem;
+    align-items: center;
+    text-align: left;
+    padding: .65rem 0;
+    font-size: 1rem;
+  }
+  .highlights li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .highlights strong { grid-row: span 2; font-size: clamp(1.5rem, 6.8vw, 2rem); text-align: center; margin: 0; }
+  .highlights span { margin: 0; font-size: .875rem; }
+  .layers { font-size: .96rem; margin-bottom: 1.25rem; line-height: 1.42; }
+  .layers strong { margin-top: .35rem; }
   .actions { gap: 8px; }
   .actions .button { font-size: .83rem; padding-inline: 1rem; min-height: 44px; gap: .4rem; }
   .strip { padding-inline: 18px; }
@@ -407,7 +443,7 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
   .lightbox-bar .close { order: -1; }
   .lightbox-image img { max-height: 65dvh; }
 }
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .project-links { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; margin-inline: auto; }
   .project-links .button { padding-inline: .65rem; white-space: normal; text-wrap: balance; }
   .project-links .button > * { flex: none; }
