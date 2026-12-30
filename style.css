@@ -197,13 +197,40 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 
 /* Section rhythm and comparison controls */
 .section { padding-block: var(--space); }
-.motivation, .section-heading { display: grid; align-items: start; grid-template-columns: 1.15fr 1fr; gap: 1rem 2.5rem; }
+.section-heading { display: grid; align-items: start; grid-template-columns: 1.15fr 1fr; gap: 1rem 2.5rem; }
 .motivation, .evaluation, #decomposition, .vector { border-top: 1px solid var(--line); }
-.motivation { grid-template-columns: 1fr 2.1fr; margin-top: clamp(2rem, 3.4vw, 4rem); padding-block: 2.8rem; border-bottom: 1px solid var(--line); }
+.motivation { display: block; margin-top: clamp(2rem, 3.4vw, 4rem); padding-block: clamp(3rem, 5vw, 4.8rem); border-bottom: 1px solid var(--line); }
+.motivation-header { max-width: 54rem; display: grid; gap: .8rem; }
+.motivation-kicker, .motivation-label {
+  color: var(--accent-dark);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.motivation h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.03; text-wrap: balance; }
+.motivation-lede { max-width: 49rem; color: var(--muted); font-size: clamp(1.06rem, 1.55vw, 1.32rem); letter-spacing: -.018em; line-height: 1.5; text-wrap: pretty; }
+.motivation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: clamp(2rem, 3.2vw, 3rem); }
+.motivation-card { min-width: 0; padding: clamp(1.15rem, 2vw, 1.7rem); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(16, 17, 22, .045); }
+.motivation-card--learning { border-top-color: #5d67ff; }
+.motivation-card--editable { border-top-color: #8991ff; }
+.motivation-card--scale { border-top-color: #afb5ff; }
+.motivation-card h3 { margin-top: .8rem; font-size: clamp(1.18rem, 1.5vw, 1.42rem); }
+.motivation-card p { margin-top: .7rem; color: var(--muted); font-size: 1rem; line-height: 1.56; }
+.motivation-card .motivation-meta { margin-top: 1rem; color: var(--accent-dark); font-size: .77rem; font-weight: 650; line-height: 1.35; }
+.scale-callout { display: grid; gap: 1.65rem; margin-top: clamp(1.25rem, 2.4vw, 2rem); padding: clamp(1.35rem, 3vw, 2.45rem); border: 1px solid #dfe3ff; border-radius: 22px; background: linear-gradient(135deg, #f0f2ff 0%, #f8f9ff 58%, #fff 100%); }
+.scale-callout-head { max-width: 48rem; display: grid; gap: .7rem; }
+.scale-callout h3 { font-size: clamp(1.55rem, 2.4vw, 2.25rem); letter-spacing: -.045em; line-height: 1.12; }
+.scale-callout-head p { color: var(--muted); font-size: 1rem; line-height: 1.52; }
+.scale-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.scale-point { padding-top: 1.05rem; border-top: 1px solid #cbd1ff; }
+.scale-point h4 { font-size: 1rem; letter-spacing: -.02em; line-height: 1.35; }
+.scale-point p { margin-top: .5rem; color: var(--muted); font-size: 1rem; line-height: 1.52; }
+.scale-footer { padding-top: 1.2rem; border-top: 1px solid #dfe3ff; color: #454b67; font-size: .98rem; line-height: 1.55; }
 .section-heading { align-items: center; margin-bottom: 2.2rem; }
-.motivation h2, .section-heading h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; text-wrap: balance; }
-.motivation p, .section-heading p { color: var(--muted); font-size: 1.04rem; letter-spacing: -.01em; text-wrap: pretty; }
-.motivation p { font-size: clamp(1rem, 1.32vw, 1.2rem); }
+.section-heading h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; text-wrap: balance; }
+.section-heading p { color: var(--muted); font-size: 1.04rem; letter-spacing: -.01em; text-wrap: pretty; }
 .anchor-alias { display: block; }
 .tab-list { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.8rem; }
 .tab-list button { padding: .64rem 1.1rem; min-height: 42px; font-size: .92rem; }
@@ -370,6 +397,7 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
   .project-links { display: grid; grid-template-columns: repeat(3, auto); }
   .section-heading { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .motivation { grid-template-columns: 1fr 2fr; }
+  .motivation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evaluation-grid { grid-template-columns: 1fr; }
   .preference-labels strong { font-size: 1.5rem; }
   .metric-card { padding: 1.8rem; }
@@ -415,6 +443,9 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
   .showcase figcaption a { font-size: .85rem; }
   .motivation, .section-heading { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .motivation { padding-block: 2rem; }
+  .motivation-grid, .scale-points { grid-template-columns: minmax(0, 1fr); }
+  .motivation-card { border-radius: 14px; }
+  .scale-callout { border-radius: 16px; }
   .section-heading { margin-bottom: 1.5rem; }
   .section-heading p, .case-heading p, .metric-card > p, .workflow p { font-size: .95rem; }
   .tab-list { gap: .5rem; margin-bottom: 1.5rem; }

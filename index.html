@@ -116,8 +116,61 @@
     </section>
 
     <section class="shell motivation" id="motivation" aria-labelledby="motivation-title">
-      <h2 id="motivation-title">Motivation</h2>
-      <p>A brief can tell you what to say without showing you how it should look. DesignX recommends templates that fit the brief and adapts a selected reference. It then turns the flat image into text, vector shapes, and image layers you can edit independently.</p>
+      <div class="motivation-header">
+        <span class="motivation-kicker">Why DesignX</span>
+        <h2 id="motivation-title">From a blank canvas to a design worth keeping.</h2>
+        <p class="motivation-lede">Most people know what they want to communicate, but do not have a strong visual reference or a design system ready to use. DesignX closes that gap with a guided loop that finds inspiration, learns what each user prefers, and keeps the final result editable.</p>
+      </div>
+
+      <div class="motivation-grid">
+        <article class="motivation-card motivation-card--inspiration">
+          <span class="motivation-label">Inspiration</span>
+          <h3>Start with the right reference</h3>
+          <p>A brief can describe the message without showing how it should look. DesignX searches a large template library online and automatically surfaces references that fit the request, so users can begin from a proven visual direction instead of an empty slide.</p>
+          <p class="motivation-meta">36,306 templates · 163 design categories</p>
+        </article>
+        <article class="motivation-card motivation-card--learning">
+          <span class="motivation-label">Personalization</span>
+          <h3>Recommendations that grow with use</h3>
+          <p>DesignX includes a professional visual-design recommendation system. Past choices and interactions become preference signals, helping the agent make increasingly accurate and personal suggestions as people use it more.</p>
+          <p class="motivation-meta">Each interaction adds useful context</p>
+        </article>
+        <article class="motivation-card motivation-card--editable">
+          <span class="motivation-label">Editability</span>
+          <h3>More than a flattened image</h3>
+          <p>The generated result can be decomposed into text, image, and simple vector layers. Users can continue editing the design directly on a PowerPoint slide instead of starting over whenever the content or layout changes.</p>
+          <p class="motivation-meta">Raster input → editable slide layers</p>
+        </article>
+        <article class="motivation-card motivation-card--scale">
+          <span class="motivation-label">Open collaboration</span>
+          <h3>Skills that can be shared and found</h3>
+          <p>DesignX also addresses a missing piece in the ecosystem: collaborative development and online retrieval of template skills at scale. The system treats templates as reusable capabilities that can be improved, reviewed, and discovered online.</p>
+          <p class="motivation-meta">Built for a growing skill community</p>
+        </article>
+      </div>
+
+      <div class="scale-callout" aria-labelledby="scale-title">
+        <div class="scale-callout-head">
+          <span class="motivation-kicker">Built for scale</span>
+          <h3 id="scale-title">A collaborative skill library needs more than a single repository.</h3>
+          <p>As the library grows, maintenance, search, and review become system problems. DesignX separates the code that defines a skill from the visual templates that users retrieve.</p>
+        </div>
+        <div class="scale-points">
+          <article class="scale-point">
+            <h4>Maintaining a large library</h4>
+            <p>A library can grow to hundreds of thousands or even millions of skills. At roughly 5 MB per skill, one million skills would occupy about 5 TB, making a single GitHub repository impractical for the full collection.</p>
+          </article>
+          <article class="scale-point">
+            <h4>Searching it online</h4>
+            <p>Most users cannot store and search that much data locally. They need a fast, low-cost way to search online without signing in, running a server, or managing a large set of files themselves.</p>
+          </article>
+          <article class="scale-point">
+            <h4>Reviewing a skill as a whole</h4>
+            <p>Reviewers care about whether a skill works across its pages and prompts. They can inspect the complete template and make one decision about the result instead of reviewing every line in isolation.</p>
+          </article>
+        </div>
+        <p class="scale-footer">DesignX hosts skill code on GitHub and templates on Hugging Face and ModelScope. A user describes what they need, the agent searches its local index, and the recommended templates are downloaded automatically. This same pattern can support other large-scale collaborative skill projects and online skill search.</p>
+      </div>
     </section>
 
     <section class="shell section results" id="results" aria-labelledby="results-title">
