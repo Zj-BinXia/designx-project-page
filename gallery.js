@@ -67,6 +67,26 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
+const extraCodeVideoProjects = [
+  ["ai-future-society", "How AI Could Shape Our Future"],
+  ["anc-12", "How Noise-Cancelling Headphones Work"],
+  ["basketball-rules", "Basketball Rules Explained"],
+  ["blue-white-porcelain", "Blue and White Porcelain"],
+  ["chang-an", "ChangAn"],
+  ["football-rules", "Football Rules"],
+  ["last-train", "Last Train"],
+  ["multimodal-llm", "Multimodal AI"],
+  ["okr", "What Is an OKR?"],
+  ["lifetime", "Where Does a Lifetime Go?"]
+].map(([id, title]) => ({
+  id,
+  title,
+  duration: "Rendered MP4 · Editable PPTX",
+  cover: `assets/latest-cases/code/${id}-cover.jpg`,
+  video: latestPowerPointRelease + `code2video-${id}.mp4`,
+  pptx: latestPowerPointRelease + `code2video-${id}.pptx`,
+  description: "Code-to-video example with a rendered animation and editable PowerPoint source."
+}));
 
 function setUpShowcase() {
   const strip = document.querySelector("#featured-templates");
@@ -415,6 +435,7 @@ async function initLatestCases() {
   const viewerClose = document.querySelector("#latest-viewer-close");
   const videoPanel = document.querySelector("#latest-video");
   const codeProjectsPanel = document.querySelector("#latest-code-projects");
+  const codeCategoryHeading = document.querySelector("#latest-code-category-heading");
   const codexSelect = document.querySelector("#codex-case-select");
   const codexPrompt = document.querySelector("#codex-prompt");
   const codexOutputCover = document.querySelector("#codex-output-cover");
@@ -437,13 +458,13 @@ async function initLatestCases() {
   const categoryNames = {
     deck: "Deck",
     poster: "Poster",
-    video: "Animation",
+    video: "Code-to-video",
     sample: "Editable sample"
   };
   const categoryDescriptions = {
     deck: "Latest repaired deck export",
     poster: "Latest repaired poster export",
-    video: "Latest repaired animation storyboard",
+    video: "Code-to-video · Latest repaired storyboard",
     sample: "Latest editable sample export"
   };
 
@@ -507,7 +528,8 @@ async function initLatestCases() {
     title.textContent = entry.title;
     const meta = document.createElement("p");
     meta.className = "latest-case-meta";
-    meta.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entry.category] || "Latest export");
+    const categoryLabel = entry.category === "sample" ? "Other sample · Editable PowerPoint" : (categoryNames[entry.category] || "Case");
+    meta.textContent = categoryLabel + " · " + entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entry.category] || "Latest export");
     const note = document.createElement("p");
     note.className = "latest-case-note";
     note.textContent = entry.fixed ? "Adjusted in latest pass · " + entry.fixed : "Re-exported from the latest repaired delivery";
@@ -551,6 +573,10 @@ async function initLatestCases() {
     const entries = filter === "all" ? manifest.cases : manifest.cases.filter((entry) => entry.category === filter);
     grid.replaceChildren(...entries.map(makeCaseCard));
     filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+    const showCodeToVideo = filter === "all" || filter === "video";
+    if (codeCategoryHeading) codeCategoryHeading.hidden = !showCodeToVideo;
+    if (videoPanel) videoPanel.hidden = !showCodeToVideo;
+    if (codeProjectsPanel) codeProjectsPanel.hidden = !showCodeToVideo;
   }
   filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
   renderCases("all");
@@ -608,31 +634,66 @@ async function initLatestCases() {
     videoPanel.replaceChildren(video, copy);
   }
 
-  if (Array.isArray(manifest.codeProjects) && codeProjectsPanel) {
+  const codeProjects = [...extraCodeVideoProjects, ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])];
+  if (codeProjects.length && codeProjectsPanel) {
     codeProjectsPanel.hidden = false;
-    manifest.codeProjects.forEach((project) => {
+    codeProjects.forEach((project) => {
       const card = document.createElement("article");
       card.className = "latest-code-project";
-      const media = document.createElement("button");
-      media.type = "button";
-      media.setAttribute("aria-label", "Preview " + project.title);
-      const image = document.createElement("img");
-      image.src = project.cover;
-      image.alt = project.title + " motion frame";
-      image.loading = "lazy";
-      media.append(image);
-      media.addEventListener("click", () => showPreview(project.title, project.cover, project.cover, "Save image"));
+      let media;
+      if (project.video) {
+        media = document.createElement("video");
+        media.controls = true;
+        media.preload = "metadata";
+        media.poster = project.cover;
+        media.setAttribute("playsinline", "");
+        const source = document.createElement("source");
+        source.src = project.video;
+        source.type = "video/mp4";
+        media.append(source);
+      } else {
+        media = document.createElement("button");
+        media.type = "button";
+        media.setAttribute("aria-label", "Preview " + project.title);
+        const image = document.createElement("img");
+        image.src = project.cover;
+        image.alt = project.title + " motion frame";
+        image.loading = "lazy";
+        media.append(image);
+        media.addEventListener("click", () => showPreview(project.title, project.cover, project.cover, "Save image"));
+      }
       const copy = document.createElement("div");
       const title = document.createElement("h3");
       title.textContent = project.title;
       const meta = document.createElement("p");
       meta.textContent = project.duration + " · " + project.description;
-      const source = document.createElement("a");
-      source.className = "button button-primary";
-      source.href = project.source;
-      source.download = "";
-      source.textContent = "Download source";
-      copy.append(title, meta, source);
+      const actions = document.createElement("div");
+      actions.className = "latest-code-project-actions";
+      if (project.video) {
+        const videoLink = document.createElement("a");
+        videoLink.className = "button button-primary";
+        videoLink.href = project.video;
+        videoLink.download = "";
+        videoLink.textContent = "Download MP4";
+        actions.append(videoLink);
+      }
+      if (project.pptx) {
+        const pptxLink = document.createElement("a");
+        pptxLink.className = "button";
+        pptxLink.href = project.pptx;
+        pptxLink.download = "";
+        pptxLink.textContent = "Download PPTX";
+        actions.append(pptxLink);
+      }
+      if (project.source) {
+        const source = document.createElement("a");
+        source.className = "button button-primary";
+        source.href = project.source;
+        source.download = "";
+        source.textContent = "Download source";
+        actions.append(source);
+      }
+      copy.append(title, meta, actions);
       card.append(media, copy);
       codeProjectsPanel.append(card);
     });

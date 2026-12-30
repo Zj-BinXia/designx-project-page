@@ -406,6 +406,8 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
 .codex-result-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
 .codex-result-actions .button { min-height: 36px; padding: .45rem .75rem; font-size: .8rem; }
 .latest-filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; }
+.latest-code-category-heading { display: grid; gap: .35rem; margin-top: 2rem; }
+.latest-code-category-heading > p:last-child { color: var(--muted); font-size: .92rem; }
 .latest-filter { min-height: 40px; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; font-weight: 650; }
 .latest-filter:hover { border-color: var(--accent); color: var(--accent); }
 .latest-filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
@@ -432,10 +434,11 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
 .latest-video-copy p { margin-top: .7rem; color: var(--muted); font-size: .92rem; }
 .latest-code-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
 .latest-code-project { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
-.latest-code-project img { width: 100%; border-radius: 11px; background: var(--mist); }
+.latest-code-project img, .latest-code-project video { width: 100%; border-radius: 11px; background: var(--mist); }
 .latest-code-project h3 { font-size: 1.05rem; line-height: 1.25; }
 .latest-code-project p { margin-top: .45rem; color: var(--muted); font-size: .82rem; }
-.latest-code-project .button { min-height: 36px; margin-top: .8rem; padding: .45rem .75rem; font-size: .8rem; }
+.latest-code-project-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+.latest-code-project .button { min-height: 36px; padding: .45rem .75rem; font-size: .8rem; }
 .latest-viewer { width: min(1160px, calc(100% - 32px)); max-width: none; max-height: 94dvh; padding: 1rem; border: 0; border-radius: 20px; color: var(--ink); }
 .latest-viewer::backdrop { background: #080a19bd; backdrop-filter: blur(6px); }
 .latest-viewer-bar { display: flex; gap: .65rem; align-items: center; padding-bottom: .9rem; }
