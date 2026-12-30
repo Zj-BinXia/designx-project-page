@@ -68,13 +68,13 @@ const svgViews = [
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
 const extraCodeVideoProjects = [
+  ["last-train", "Last Train"],
   ["ai-future-society", "How AI Could Shape Our Future"],
   ["anc-12", "How Noise-Cancelling Headphones Work"],
   ["basketball-rules", "Basketball Rules Explained"],
   ["blue-white-porcelain", "Blue and White Porcelain"],
   ["chang-an", "ChangAn"],
   ["football-rules", "Football Rules"],
-  ["last-train", "Last Train"],
   ["multimodal-llm", "Multimodal AI"],
   ["okr", "What Is an OKR?"],
   ["lifetime", "Where Does a Lifetime Go?"]
@@ -88,8 +88,25 @@ const extraCodeVideoProjects = [
   description: "Code-to-video example with a rendered animation and editable PowerPoint source."
 }));
 
+const codeVideoCodexEntries = extraCodeVideoProjects.map((project) => ({
+  id: "code2video-" + project.id,
+  title: project.title,
+  category: "video",
+  categoryLabel: "Code-to-video",
+  cover: project.cover,
+  pages: [project.cover],
+  pageCount: project.id === "last-train" ? 13 : 1,
+  download: project.pptx,
+  video: project.video,
+  codeProject: true,
+  codexMeta: project.id === "last-train"
+    ? "13 pages · Editable PowerPoint · Code-to-video example"
+    : "Rendered MP4 · Editable PowerPoint · Code-to-video example"
+}));
+
 function setUpShowcase() {
   const strip = document.querySelector("#featured-templates");
+  if (!strip) return;
   const frame = strip.parentElement;
   const previous = frame.querySelector(".previous");
   const next = frame.querySelector(".next");
@@ -368,6 +385,7 @@ function renderGallery(container, selectedCase, views, format) {
 function setUpTabs(prefix, cases, onSelect) {
   const list = document.querySelector(`#${prefix}-tabs`);
   const panel = document.querySelector(`#${prefix}-panel`);
+  if (!list || !panel) return;
   const buttons = cases.map((entry) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -424,8 +442,9 @@ setUpTabs("svg", svgCases, (selectedCase) => {
 
 async function initLatestCases() {
   const grid = document.querySelector("#latest-case-grid");
-  const filters = [...document.querySelectorAll(".latest-filter")];
+  const filters = [...document.querySelectorAll("button.latest-filter")];
   const sampleFilters = [...document.querySelectorAll(".latest-sample-filter")];
+  const pageFilter = document.body?.dataset.latestFilter || "all";
   const summary = document.querySelector("#latest-cases-summary");
   const viewer = document.querySelector("#latest-viewer");
   const viewerTitle = document.querySelector("#latest-viewer-title");
@@ -475,7 +494,26 @@ async function initLatestCases() {
     "business-card": "Business card"
   };
 
-  summary.innerHTML = "<span><strong>" + manifest.totalCases + "</strong> cases</span><span><strong>" + manifest.totalPages + "</strong> pages</span><span>latest repaired renders</span>";
+  const resolveAssetPath = (path) => new URL(path, document.baseURI).href;
+  const restrictToPage = (entries) => {
+    if (pageFilter === "all") return entries;
+    return entries.filter((entry) => entry.category === pageFilter);
+  };
+  const codexEntries = pageFilter === "video"
+    ? codeVideoCodexEntries
+    : pageFilter === "deck"
+      ? manifest.cases.filter((entry) => entry.category === "deck")
+      : [...codeVideoCodexEntries, ...manifest.cases];
+  const pageCases = restrictToPage(manifest.cases);
+
+  if (summary) {
+    if (pageFilter === "video") {
+      summary.innerHTML = "<span><strong>" + codeVideoCodexEntries.length + "</strong> examples</span><span><strong>" + codeVideoCodexEntries.length + "</strong> MP4 videos</span><span>editable PPTX sources</span>";
+    } else {
+      const pagePages = pageFilter === "all" ? manifest.totalPages : pageCases.reduce((total, entry) => total + entry.pageCount, 0);
+      summary.innerHTML = "<span><strong>" + (pageFilter === "all" ? manifest.totalCases : pageCases.length) + "</strong> cases</span><span><strong>" + pagePages + "</strong> pages</span><span>latest repaired renders</span>";
+    }
+  }
 
   function openViewer(entry) {
     viewerTitle.textContent = entry.title;
@@ -488,24 +526,24 @@ async function initLatestCases() {
       thumb.setAttribute("aria-label", "Open page " + (index + 1));
       thumb.setAttribute("aria-current", String(index === 0));
       const image = document.createElement("img");
-      image.src = path;
+      image.src = resolveAssetPath(path);
       image.alt = entry.title + ", page " + (index + 1);
       image.loading = "lazy";
       image.decoding = "async";
       thumb.append(image);
       thumb.addEventListener("click", () => {
-        viewerImage.src = path;
+        viewerImage.src = resolveAssetPath(path);
         viewerImage.alt = entry.title + ", page " + (index + 1);
-        viewerFull.href = path;
+        viewerFull.href = resolveAssetPath(path);
         viewerThumbs.querySelectorAll(".latest-viewer-thumb").forEach((item) => {
           item.setAttribute("aria-current", String(item === thumb));
         });
       });
       viewerThumbs.append(thumb);
     });
-    viewerImage.src = entry.pages[0];
+    viewerImage.src = resolveAssetPath(entry.pages[0]);
     viewerImage.alt = entry.title + ", page 1";
-    viewerFull.href = entry.pages[0];
+    viewerFull.href = resolveAssetPath(entry.pages[0]);
     viewer.showModal();
   }
 
@@ -523,7 +561,7 @@ async function initLatestCases() {
     // the current page and load it eagerly so the newly inserted preview is
     // requested immediately instead of waiting on a lazy-loading viewport
     // calculation.
-    image.src = new URL(entry.cover, document.baseURI).href;
+    image.src = resolveAssetPath(entry.cover);
     image.alt = entry.title + " preview";
     image.loading = "eager";
     image.fetchPriority = "high";
@@ -579,26 +617,27 @@ async function initLatestCases() {
     skillLink.rel = "noopener";
     skillLink.textContent = "https://github.com/Aixio-AI/DesignX";
     codexPrompt.append(skillLink, document.createTextNode(` to create “${entry.title}” introduction PPT.`));
-    codexOutputCover.src = new URL(entry.cover, document.baseURI).href;
+    codexOutputCover.src = resolveAssetPath(entry.cover);
     codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
     codexOutputTitle.textContent = entry.title;
-    codexOutputMeta.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Repaired editable PowerPoint";
+    codexOutputMeta.textContent = entry.codexMeta || (entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Repaired editable PowerPoint");
+    codexOutputView.textContent = entry.codeProject ? "View preview" : "View pages";
     codexOutputView.onclick = () => openViewer(entry);
-    codexOutputDownload.href = latestPowerPointRelease + "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx";
+    codexOutputDownload.href = entry.download || entry.pptx || (latestPowerPointRelease + "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx");
     codexOutputDownload.setAttribute("aria-label", entry.title + " · Download PowerPoint");
   }
 
   function renderCases(filter) {
     let entries;
     if (filter === "all") {
-      entries = manifest.cases;
+      entries = restrictToPage(manifest.cases);
     } else if (filter === "sample") {
-      entries = manifest.cases.filter((entry) => entry.category === "sample");
+      entries = restrictToPage(manifest.cases.filter((entry) => entry.category === "sample"));
     } else if (filter.startsWith("sample-")) {
       const sampleType = filter.slice("sample-".length);
-      entries = manifest.cases.filter((entry) => entry.category === "sample" && entry.sampleType === sampleType);
+      entries = restrictToPage(manifest.cases.filter((entry) => entry.category === "sample" && entry.sampleType === sampleType));
     } else {
-      entries = manifest.cases.filter((entry) => entry.category === filter);
+      entries = restrictToPage(manifest.cases.filter((entry) => entry.category === filter));
     }
     grid.replaceChildren(...entries.map(makeCaseCard));
     filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
@@ -606,27 +645,28 @@ async function initLatestCases() {
       const sampleFilter = button.dataset.filter;
       button.setAttribute("aria-pressed", String(sampleFilter === filter || (sampleFilter === "sample" && filter === "sample")));
     });
-    const showCodeToVideo = filter === "all" || filter === "video";
+    const showCodeToVideo = pageFilter === "video" || (pageFilter === "all" && (filter === "all" || filter === "video"));
     if (codeCategoryHeading) codeCategoryHeading.hidden = !showCodeToVideo;
     if (videoPanel) videoPanel.hidden = !showCodeToVideo;
     if (codeProjectsPanel) codeProjectsPanel.hidden = !showCodeToVideo;
   }
   filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
   sampleFilters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
-  renderCases("all");
+  if (pageFilter === "video" && grid) grid.hidden = true;
+  renderCases(pageFilter === "all" ? "all" : pageFilter);
 
   if (codexSelect) {
-    codexSelect.replaceChildren(...manifest.cases.map((entry) => {
+    codexSelect.replaceChildren(...codexEntries.map((entry) => {
       const option = document.createElement("option");
       option.value = entry.id;
       option.textContent = entry.title;
       return option;
     }));
-    const initialCase = manifest.cases.find((entry) => entry.category === "deck") || manifest.cases[0];
+    const initialCase = codexEntries[0];
     codexSelect.value = initialCase.id;
     updateCodexConversation(initialCase);
     codexSelect.addEventListener("change", () => {
-      const entry = manifest.cases.find((item) => item.id === codexSelect.value);
+      const entry = codexEntries.find((item) => item.id === codexSelect.value);
       if (entry) updateCodexConversation(entry);
     });
   }
@@ -636,7 +676,7 @@ async function initLatestCases() {
     const video = document.createElement("video");
     video.controls = true;
     video.preload = "metadata";
-    video.poster = manifest.video.poster;
+    video.poster = resolveAssetPath(manifest.video.poster);
     video.setAttribute("playsinline", "");
     const source = document.createElement("source");
     source.src = manifest.video.video;
@@ -664,7 +704,18 @@ async function initLatestCases() {
     link.href = manifest.video.video;
     link.download = "";
     link.textContent = "Download MP4";
-    copy.append(kicker, heading, description, link);
+    const videoActions = document.createElement("div");
+    videoActions.className = "latest-video-actions";
+    videoActions.append(link);
+    if (manifest.video.pptx) {
+      const pptxLink = document.createElement("a");
+      pptxLink.className = "button";
+      pptxLink.href = manifest.video.pptx;
+      pptxLink.download = "";
+      pptxLink.textContent = "Download PPTX";
+      videoActions.append(pptxLink);
+    }
+    copy.append(kicker, heading, description, videoActions);
     videoPanel.replaceChildren(video, copy);
   }
 
@@ -679,7 +730,7 @@ async function initLatestCases() {
         media = document.createElement("video");
         media.controls = true;
         media.preload = "metadata";
-        media.poster = project.cover;
+        media.poster = resolveAssetPath(project.cover);
         media.setAttribute("playsinline", "");
         const source = document.createElement("source");
         source.src = project.video;

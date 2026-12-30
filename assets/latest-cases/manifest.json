@@ -754,12 +754,12 @@
                   }
               ],
     "video":  {
-                  "title":  "How Global Supply Chains Work",
-                  "label":  "Code-to-video - supply-chain explainer",
-                  "video":  "assets/latest-cases/video/How-Global-Supply-Chains-Work.mp4",
-                  "captions":  "assets/latest-cases/video/How-Global-Supply-Chains-Work.en.srt",
-                  "poster":  "assets/latest-cases/pages/04_1.jpg",
-                  "description":  "Latest rerun with editable storyboard slides, narration and English captions."
+                  "title":  "Last Train",
+                  "label":  "Code-to-video example",
+                  "video":  "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/code2video-last-train.mp4",
+                  "pptx":  "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/code2video-last-train.pptx",
+                  "poster":  "assets/latest-cases/code/last-train-cover.jpg",
+                  "description":  "Rendered MP4, editable PPTX, and a code-to-video storyboard example."
               },
     "codeProjects":  [
                          {
