@@ -224,7 +224,7 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 .scale-callout-head { max-width: 48rem; display: grid; gap: .7rem; }
 .scale-callout h3 { font-size: clamp(1.55rem, 2.4vw, 2.25rem); letter-spacing: -.045em; line-height: 1.12; }
 .scale-callout-head p { color: var(--muted); font-size: 1rem; line-height: 1.52; }
-.scale-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.scale-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
 .scale-point { padding-top: 1.05rem; border-top: 1px solid #cbd1ff; }
 .scale-point h4 { font-size: 1rem; letter-spacing: -.02em; line-height: 1.35; }
 .scale-point p { margin-top: .5rem; color: var(--muted); font-size: 1rem; line-height: 1.52; }
@@ -447,6 +447,7 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
   .section-heading { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .motivation { grid-template-columns: 1fr 2fr; }
   .motivation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .evaluation-grid { grid-template-columns: 1fr; }
   .preference-labels strong { font-size: 1.5rem; }
   .metric-card { padding: 1.8rem; }
