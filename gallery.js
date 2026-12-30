@@ -67,6 +67,59 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
+const codeVideoPromptDescriptions = {
+  "last-train": "a cinematic story about editing a train-chase scene and screen-direction rhythm",
+  "ai-future-society": "how artificial intelligence may shape society and everyday life",
+  "anc-12": "how active noise cancellation uses microphones and inverse sound waves",
+  "basketball-rules": "the core rules, positions, and flow of a basketball game",
+  "blue-white-porcelain": "the history, craft, and visual language of blue-and-white porcelain",
+  "chang-an": "a visual introduction to ChangAn and its cultural story",
+  "football-rules": "the core rules, positions, and flow of a football game",
+  "multimodal-llm": "how text, images, audio, and video work together in multimodal AI",
+  "okr": "what objectives and key results are and how teams use them",
+  "lifetime": "a reflective explainer about how a human lifetime is spent across time and milestones"
+};
+const deckPromptDescriptions = {
+  "01": "a deep-sea expedition into the Mariana Trench",
+  "02": "a timeline of major milestones in artificial intelligence",
+  "03": "how Christmas is celebrated in China",
+  "04": "how a pair of sneakers moves through factories, shipping, and inventory",
+  "05": "how semiconductor wafers become finished microchips",
+  "06": "a speculative plan for human migration across space by 2077",
+  "07": "a visual concept presentation centered on a near-future world",
+  "08": "a cinematic gallery about speed, motion, and acceleration",
+  "09": "a cinematic story about speed, motion, and acceleration",
+  "10": "the global journey of a coffee bean from farm to cup",
+  "11": "the future of technology-enhanced human capabilities",
+  "12": "a visual journey across the scales of the universe",
+  "13": "an introduction to the world, characters, and evolution of Pokémon",
+  "14": "an overview of the four industrial revolutions",
+  "15": "an introduction to Team 7 and their story in Naruto",
+  "16": "an introduction to the world, characters, and evolution of Pokémon",
+  "17": "a science-fiction story about humanity leaving Earth in 2049",
+  "18": "an ocean-themed concept poster built around depth and perspective",
+  "19": "a playful Martian day poster with a bold space-travel identity",
+  "20": "a winter alpine shell product poster for a cold-weather outdoor brand",
+  "21": "a luminous brand poster built around glow, color, and product identity",
+  "22": "a cedarwood body wash product poster with a misty island mood",
+  "23": "a premium beauty identity poster with a clean visual language",
+  "24": "an editorial poster about plant communication and hidden signals",
+  "25": "a zero-gravity science-fiction poster about space and weightlessness",
+  "26": "a whimsical miniature planet poster built around sweet planetary imagery",
+  "27": "a night-time mountain folklore poster with a mysterious spirit",
+  "28": "a bold outdoor poster about wild energy and visual contrast",
+  "29": "how sneakers move through factories, shipping, and inventory",
+  "30": "an editable resume and portfolio for Baizhou",
+  "31": "a cocktail menu presenting drinks and tasting details",
+  "32": "a botanical menu about a garden in bloom",
+  "33": "a lunar-themed food menu set in a canteen on the moon",
+  "34": "a modern business card identity for a creative studio",
+  "35": "a playful packaging concept with an offbeat orbital theme",
+  "36": "a recipe-led packaging design with a crafted editorial feel",
+  "37": "an editable resume and portfolio for a level designer",
+  "38": "an editable resume and portfolio for Zhiye Shen",
+  "39": "an English tea gift-box packaging concept with layered editable artwork"
+};
 const extraCodeVideoProjects = [
   ["last-train", "Last Train"],
   ["ai-future-society", "How AI Could Shape Our Future"],
@@ -85,7 +138,8 @@ const extraCodeVideoProjects = [
   cover: `assets/latest-cases/code/${id}-cover.jpg`,
   video: latestPowerPointRelease + `code2video-${id}.mp4`,
   pptx: latestPowerPointRelease + `code2video-${id}.pptx`,
-  description: "Code-to-video example with a rendered animation and editable PowerPoint source."
+  description: "Code-to-video example with a rendered animation and editable PowerPoint source.",
+  promptDescription: codeVideoPromptDescriptions[id]
 }));
 
 const codeVideoCodexEntries = extraCodeVideoProjects.map((project) => ({
@@ -99,6 +153,7 @@ const codeVideoCodexEntries = extraCodeVideoProjects.map((project) => ({
   download: project.pptx,
   video: project.video,
   codeProject: true,
+  promptDescription: project.promptDescription,
   codexMeta: project.id === "last-train"
     ? "13 pages · Editable PowerPoint · Code-to-video example"
     : "Rendered MP4 · Editable PowerPoint · Code-to-video example"
@@ -619,9 +674,11 @@ async function initLatestCases() {
     skillLink.rel = "noopener";
     skillLink.textContent = "https://github.com/Aixio-AI/DesignX";
     const outputType = entry.codeProject ? "introduction video" : "introduction PPT";
-    codexPrompt.append(skillLink, document.createTextNode(` to create an ${outputType} for “${entry.title}”.`));
+    const promptDescription = entry.promptDescription || deckPromptDescriptions[entry.id];
+    const descriptionSuffix = promptDescription ? `, ${promptDescription}` : "";
+    codexPrompt.append(skillLink, document.createTextNode(` to create an ${outputType} for “${entry.title}”${descriptionSuffix}.`));
     codexOutputCover.src = resolveAssetPath(entry.cover);
-    codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
+    codexOutputCover.alt = entry.title + (entry.codeProject ? " · Generated video preview" : " · Generated PowerPoint preview");
     codexOutputTitle.textContent = entry.title;
     codexOutputMeta.textContent = entry.codexMeta || (entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Repaired editable PowerPoint");
     codexOutputView.textContent = entry.codeProject ? "View preview" : "View pages";
