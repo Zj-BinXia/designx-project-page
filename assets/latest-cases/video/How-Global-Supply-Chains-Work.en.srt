@@ -1,0 +1,122 @@
+1
+00:00:00,358 --> 00:00:02,568
+You order a pair of sneakers tonight.
+
+2
+00:00:02,778 --> 00:00:04,548
+They were made an ocean away.
+
+3
+00:00:04,878 --> 00:00:06,838
+How can those shoes arrive tomorrow?
+
+4
+00:00:07,741 --> 00:00:11,391
+Suppliers send rubber, foam,
+and fabric to factories,
+
+5
+00:00:11,431 --> 00:00:13,401
+where workers assemble the shoes.
+
+6
+00:00:13,701 --> 00:00:14,791
+Take Nike.
+
+7
+00:00:14,821 --> 00:00:16,921
+In fiscal 2026,
+
+8
+00:00:16,971 --> 00:00:19,531
+Vietnam made over half its shoes,
+
+9
+00:00:19,621 --> 00:00:21,911
+followed by Indonesia and China.
+
+10
+00:00:22,815 --> 00:00:25,115
+Now follow a shipment from Vietnam.
+
+11
+00:00:25,315 --> 00:00:28,275
+Workers pack the shoes
+into a shipping container.
+
+12
+00:00:28,645 --> 00:00:30,825
+From Haiphong to Los Angeles,
+
+13
+00:00:30,915 --> 00:00:33,705
+one scheduled crossing takes 17 days,
+
+14
+00:00:33,805 --> 00:00:35,105
+just from port to port.
+
+15
+00:00:35,855 --> 00:00:38,475
+After customs, a truck takes the shipment
+
+16
+00:00:38,535 --> 00:00:40,245
+to a regional warehouse.
+
+17
+00:00:40,415 --> 00:00:42,315
+Workers scan each box
+
+18
+00:00:42,375 --> 00:00:44,285
+and record its shelf location.
+
+19
+00:00:44,575 --> 00:00:46,805
+When you order, they pick your size,
+
+20
+00:00:46,935 --> 00:00:49,335
+pack the box, and send it out.
+
+21
+00:00:50,168 --> 00:00:53,028
+Suppose a shop sells 10 pairs a day.
+
+22
+00:00:53,108 --> 00:00:55,218
+If restocking takes three days,
+
+23
+00:00:55,318 --> 00:00:56,708
+that's 30 pairs.
+
+24
+00:00:56,808 --> 00:00:58,978
+Add 10 more for delays,
+
+25
+00:00:59,088 --> 00:01:02,368
+and the store reorders
+when it has 40 pairs left.
+
+26
+00:01:03,138 --> 00:01:04,858
+As shoes move toward you,
+
+27
+00:01:05,068 --> 00:01:06,878
+sales data flows back,
+
+28
+00:01:07,088 --> 00:01:09,268
+telling suppliers what to make next.
+
+29
+00:01:09,448 --> 00:01:11,088
+Your delivery takes a day
+
+30
+00:01:11,318 --> 00:01:14,048
+because the journey started weeks ago.

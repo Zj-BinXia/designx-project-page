@@ -400,3 +400,205 @@ setUpTabs("decomp", decompositionCases, (selectedCase) => {
 setUpTabs("svg", svgCases, (selectedCase) => {
   renderGallery(document.querySelector("#svg-gallery"), selectedCase, svgViews, "svg");
 });
+
+async function initLatestCases() {
+  const grid = document.querySelector("#latest-case-grid");
+  const filters = [...document.querySelectorAll(".latest-filter")];
+  const summary = document.querySelector("#latest-cases-summary");
+  const viewer = document.querySelector("#latest-viewer");
+  const viewerTitle = document.querySelector("#latest-viewer-title");
+  const viewerCount = document.querySelector("#latest-viewer-count");
+  const viewerImage = document.querySelector("#latest-viewer-image");
+  const viewerFull = document.querySelector("#latest-viewer-full");
+  const viewerThumbs = document.querySelector("#latest-viewer-thumbs");
+  const viewerClose = document.querySelector("#latest-viewer-close");
+  const videoPanel = document.querySelector("#latest-video");
+  const codeProjectsPanel = document.querySelector("#latest-code-projects");
+  if (!grid || !viewer) return;
+
+  let manifest;
+  try {
+    const response = await fetch("assets/latest-cases/manifest.json");
+    if (!response.ok) throw new Error("manifest request failed");
+    manifest = await response.json();
+  } catch (error) {
+    grid.innerHTML = "<p>Latest cases are temporarily unavailable.</p>";
+    return;
+  }
+
+  const categoryNames = {
+    deck: "Deck",
+    poster: "Poster",
+    video: "Animation",
+    sample: "Editable sample"
+  };
+  const categoryDescriptions = {
+    deck: "Latest repaired deck export",
+    poster: "Latest repaired poster export",
+    video: "Latest repaired animation storyboard",
+    sample: "Latest editable sample export"
+  };
+
+  summary.innerHTML = "<span><strong>" + manifest.totalCases + "</strong> cases</span><span><strong>" + manifest.totalPages + "</strong> pages</span><span>latest repaired renders</span>";
+
+  function openViewer(entry) {
+    viewerTitle.textContent = entry.title;
+    viewerCount.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages");
+    viewerThumbs.replaceChildren();
+    entry.pages.forEach((path, index) => {
+      const thumb = document.createElement("button");
+      thumb.className = "latest-viewer-thumb";
+      thumb.type = "button";
+      thumb.setAttribute("aria-label", "Open page " + (index + 1));
+      thumb.setAttribute("aria-current", String(index === 0));
+      const image = document.createElement("img");
+      image.src = path;
+      image.alt = entry.title + ", page " + (index + 1);
+      image.loading = "lazy";
+      image.decoding = "async";
+      thumb.append(image);
+      thumb.addEventListener("click", () => {
+        viewerImage.src = path;
+        viewerImage.alt = entry.title + ", page " + (index + 1);
+        viewerFull.href = path;
+        viewerThumbs.querySelectorAll(".latest-viewer-thumb").forEach((item) => {
+          item.setAttribute("aria-current", String(item === thumb));
+        });
+      });
+      viewerThumbs.append(thumb);
+    });
+    viewerImage.src = entry.pages[0];
+    viewerImage.alt = entry.title + ", page 1";
+    viewerFull.href = entry.pages[0];
+    viewer.showModal();
+  }
+
+  function makeCaseCard(entry) {
+    const card = document.createElement("article");
+    card.className = "latest-case-card";
+    card.dataset.kind = entry.category;
+
+    const media = document.createElement("button");
+    media.className = "latest-case-media";
+    media.type = "button";
+    media.setAttribute("aria-label", "Open " + entry.title);
+    const image = document.createElement("img");
+    image.src = entry.cover;
+    image.alt = entry.title + " preview";
+    image.loading = "lazy";
+    image.decoding = "async";
+    const badge = document.createElement("span");
+    badge.className = "latest-case-badge";
+    badge.textContent = categoryNames[entry.category] || "Case";
+    media.append(image, badge);
+    media.addEventListener("click", () => openViewer(entry));
+
+    const body = document.createElement("div");
+    body.className = "latest-case-body";
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+    const meta = document.createElement("p");
+    meta.className = "latest-case-meta";
+    meta.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entry.category] || "Latest export");
+    const note = document.createElement("p");
+    note.className = "latest-case-note";
+    note.textContent = entry.fixed ? "Adjusted in latest pass · " + entry.fixed : "Re-exported from the latest repaired delivery";
+    const actions = document.createElement("div");
+    actions.className = "latest-case-actions";
+    const view = document.createElement("button");
+    view.className = "button button-primary";
+    view.type = "button";
+    view.textContent = "View pages";
+    view.addEventListener("click", () => openViewer(entry));
+    actions.append(view);
+    body.append(title, meta, note, actions);
+    card.append(media, body);
+    return card;
+  }
+
+  function renderCases(filter) {
+    const entries = filter === "all" ? manifest.cases : manifest.cases.filter((entry) => entry.category === filter);
+    grid.replaceChildren(...entries.map(makeCaseCard));
+    filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+  }
+  filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
+  renderCases("all");
+
+  if (manifest.video && videoPanel) {
+    videoPanel.hidden = false;
+    const video = document.createElement("video");
+    video.controls = true;
+    video.preload = "metadata";
+    video.poster = manifest.video.poster;
+    video.setAttribute("playsinline", "");
+    const source = document.createElement("source");
+    source.src = manifest.video.video;
+    source.type = "video/mp4";
+    video.append(source);
+    if (manifest.video.captions) {
+      const track = document.createElement("track");
+      track.kind = "subtitles";
+      track.src = manifest.video.captions;
+      track.srclang = "en";
+      track.label = "English";
+      video.append(track);
+    }
+    const copy = document.createElement("div");
+    copy.className = "latest-video-copy";
+    const kicker = document.createElement("p");
+    kicker.className = "latest-case-kicker";
+    kicker.textContent = manifest.video.label;
+    const heading = document.createElement("h3");
+    heading.textContent = manifest.video.title;
+    const description = document.createElement("p");
+    description.textContent = manifest.video.description;
+    const link = document.createElement("a");
+    link.className = "button button-primary";
+    link.href = manifest.video.video;
+    link.download = "";
+    link.textContent = "Download MP4";
+    copy.append(kicker, heading, description, link);
+    videoPanel.replaceChildren(video, copy);
+  }
+
+  if (Array.isArray(manifest.codeProjects) && codeProjectsPanel) {
+    codeProjectsPanel.hidden = false;
+    manifest.codeProjects.forEach((project) => {
+      const card = document.createElement("article");
+      card.className = "latest-code-project";
+      const media = document.createElement("button");
+      media.type = "button";
+      media.setAttribute("aria-label", "Preview " + project.title);
+      const image = document.createElement("img");
+      image.src = project.cover;
+      image.alt = project.title + " motion frame";
+      image.loading = "lazy";
+      media.append(image);
+      media.addEventListener("click", () => showPreview(project.title, project.cover, project.cover, "Save image"));
+      const copy = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+      const meta = document.createElement("p");
+      meta.textContent = project.duration + " · " + project.description;
+      const source = document.createElement("a");
+      source.className = "button button-primary";
+      source.href = project.source;
+      source.download = "";
+      source.textContent = "Download source";
+      copy.append(title, meta, source);
+      card.append(media, copy);
+      codeProjectsPanel.append(card);
+    });
+  }
+
+  viewerClose.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target !== viewer) return;
+    const area = viewer.getBoundingClientRect();
+    if (event.clientX < area.left || event.clientX > area.right || event.clientY < area.top || event.clientY > area.bottom) {
+      viewer.close();
+    }
+  });
+}
+
+initLatestCases();
