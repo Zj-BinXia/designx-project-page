@@ -463,6 +463,8 @@ async function initLatestCases() {
   const codexOutputMeta = document.querySelector("#codex-output-meta");
   const codexOutputView = document.querySelector("#codex-output-view");
   const codexOutputDownload = document.querySelector("#codex-output-download");
+  const codexOutputLabel = document.querySelector("#codex-output-label");
+  const codexOutputStatus = document.querySelector("#codex-output-status");
   if (!grid || !viewer) return;
 
   let manifest;
@@ -616,7 +618,8 @@ async function initLatestCases() {
     skillLink.target = "_blank";
     skillLink.rel = "noopener";
     skillLink.textContent = "https://github.com/Aixio-AI/DesignX";
-    codexPrompt.append(skillLink, document.createTextNode(` to create “${entry.title}” introduction PPT.`));
+    const outputType = entry.codeProject ? "introduction video" : "introduction PPT";
+    codexPrompt.append(skillLink, document.createTextNode(` to create an ${outputType} for “${entry.title}”.`));
     codexOutputCover.src = resolveAssetPath(entry.cover);
     codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
     codexOutputTitle.textContent = entry.title;
@@ -625,6 +628,21 @@ async function initLatestCases() {
     codexOutputView.onclick = () => openViewer(entry);
     codexOutputDownload.href = entry.download || entry.pptx || (latestPowerPointRelease + "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx");
     codexOutputDownload.setAttribute("aria-label", entry.title + " · Download PowerPoint");
+    if (codexOutputLabel) codexOutputLabel.textContent = entry.codeProject ? "Generated video" : "Generated PPT";
+    if (codexOutputStatus) codexOutputStatus.textContent = entry.codeProject ? "Ready to play" : "Ready to download";
+    const outputActions = codexOutputView.parentElement;
+    outputActions?.querySelector("[data-codex-video-link]")?.remove();
+    if (entry.codeProject && entry.video && outputActions) {
+      const videoLink = document.createElement("a");
+      videoLink.className = "button button-primary";
+      videoLink.href = entry.video;
+      videoLink.target = "_blank";
+      videoLink.rel = "noopener";
+      videoLink.dataset.codexVideoLink = "";
+      videoLink.textContent = "Play video";
+      videoLink.setAttribute("aria-label", entry.title + " · Play video");
+      outputActions.append(videoLink);
+    }
   }
 
   function renderCases(filter) {
@@ -700,12 +718,19 @@ async function initLatestCases() {
     const description = document.createElement("p");
     description.textContent = manifest.video.description;
     const link = document.createElement("a");
-    link.className = "button button-primary";
+    link.className = "button";
     link.href = manifest.video.video;
     link.download = "";
     link.textContent = "Download MP4";
     const videoActions = document.createElement("div");
     videoActions.className = "latest-video-actions";
+    const playLink = document.createElement("a");
+    playLink.className = "button button-primary";
+    playLink.href = manifest.video.video;
+    playLink.target = "_blank";
+    playLink.rel = "noopener";
+    playLink.textContent = "Play video";
+    videoActions.append(playLink);
     videoActions.append(link);
     if (manifest.video.pptx) {
       const pptxLink = document.createElement("a");
@@ -755,8 +780,15 @@ async function initLatestCases() {
       const actions = document.createElement("div");
       actions.className = "latest-code-project-actions";
       if (project.video) {
+        const playLink = document.createElement("a");
+        playLink.className = "button button-primary";
+        playLink.href = project.video;
+        playLink.target = "_blank";
+        playLink.rel = "noopener";
+        playLink.textContent = "Play video";
+        actions.append(playLink);
         const videoLink = document.createElement("a");
-        videoLink.className = "button button-primary";
+        videoLink.className = "button";
         videoLink.href = project.video;
         videoLink.download = "";
         videoLink.textContent = "Download MP4";
