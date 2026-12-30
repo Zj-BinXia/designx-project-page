@@ -518,10 +518,44 @@
         <div>
           <p class="latest-cases-kicker">Latest delivery · 30 Dec 2026</p>
           <h2 id="latest-cases-title">Reconstructed case studio</h2>
-          <p>Browse every latest rerun from the repaired delivery. Open a deck to inspect all exported pages at full size.</p>
+          <p>Browse every latest rerun from the repaired delivery. Inspect the exported pages and download the repaired PowerPoint file for each case.</p>
           <p class="latest-cases-summary" id="latest-cases-summary" aria-live="polite"><span><strong>39</strong> cases</span><span><strong>231</strong> pages</span><span>latest repaired renders</span></p>
         </div>
       </div>
+      <section class="codex-conversation" id="codex-conversation" aria-labelledby="codex-conversation-title">
+        <div class="codex-conversation-heading">
+          <div>
+            <p class="latest-cases-kicker">Codex → PowerPoint</p>
+            <h3 id="codex-conversation-title">From instruction to editable slides</h3>
+            <p>See the English instruction that drives each reconstruction, followed by the PPTX result.</p>
+          </div>
+          <label class="codex-case-picker" for="codex-case-select">
+            <span>Choose a case</span>
+            <select id="codex-case-select"></select>
+          </label>
+        </div>
+        <div class="codex-thread">
+          <article class="codex-message codex-message-user">
+            <div class="codex-message-meta"><span class="codex-avatar codex-avatar-user">YOU</span><span>Your instruction</span></div>
+            <p id="codex-prompt">Codex, please reconstruct the selected case as an editable PowerPoint presentation.</p>
+          </article>
+          <div class="codex-connector" aria-hidden="true">↓</div>
+          <article class="codex-message codex-message-output">
+            <div class="codex-message-meta"><span class="codex-avatar codex-avatar-codex">CODEX</span><span>Generated PPT</span><span class="codex-output-status">Ready to download</span></div>
+            <div class="codex-result">
+              <img id="codex-output-cover" src="assets/latest-cases/pages/01_1.jpg" alt="Generated PowerPoint preview">
+              <div class="codex-result-copy">
+                <h4 id="codex-output-title">11000 Meters Below</h4>
+                <p id="codex-output-meta">18 pages · Repaired editable deck</p>
+                <div class="codex-result-actions">
+                  <button class="button button-primary" id="codex-output-view" type="button">View pages</button>
+                  <a class="button" id="codex-output-download" href="#" download>Download PPTX</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
       <div class="latest-filters" id="latest-filters" role="toolbar" aria-label="Filter latest cases">
         <button class="latest-filter" type="button" data-filter="all" aria-pressed="true">All cases</button>
         <button class="latest-filter" type="button" data-filter="deck" aria-pressed="false">Decks</button>

@@ -66,6 +66,7 @@ const svgViews = [
 ];
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
+const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
 
 function setUpShowcase() {
   const strip = document.querySelector("#featured-templates");
@@ -414,6 +415,13 @@ async function initLatestCases() {
   const viewerClose = document.querySelector("#latest-viewer-close");
   const videoPanel = document.querySelector("#latest-video");
   const codeProjectsPanel = document.querySelector("#latest-code-projects");
+  const codexSelect = document.querySelector("#codex-case-select");
+  const codexPrompt = document.querySelector("#codex-prompt");
+  const codexOutputCover = document.querySelector("#codex-output-cover");
+  const codexOutputTitle = document.querySelector("#codex-output-title");
+  const codexOutputMeta = document.querySelector("#codex-output-meta");
+  const codexOutputView = document.querySelector("#codex-output-view");
+  const codexOutputDownload = document.querySelector("#codex-output-download");
   if (!grid || !viewer) return;
 
   let manifest;
@@ -511,9 +519,32 @@ async function initLatestCases() {
     view.textContent = "View pages";
     view.addEventListener("click", () => openViewer(entry));
     actions.append(view);
+    if (entry.source) {
+      const download = document.createElement("a");
+      const assetName = "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx";
+      download.className = "button";
+      download.href = latestPowerPointRelease + assetName;
+      download.download = "";
+      download.textContent = "Download PPTX";
+      download.setAttribute("aria-label", entry.title + " · Download PowerPoint");
+      actions.append(download);
+    }
     body.append(title, meta, note, actions);
     card.append(media, body);
     return card;
+  }
+
+  function updateCodexConversation(entry) {
+    if (!codexSelect || !codexPrompt || !codexOutputCover || !codexOutputTitle || !codexOutputMeta || !codexOutputView || !codexOutputDownload) return;
+    const outputType = entry.category === "deck" ? "editable PowerPoint deck" : "editable PowerPoint file";
+    codexPrompt.textContent = `Codex, please reconstruct “${entry.title}” as an ${outputType}. Preserve the page-by-page structure, typography, colors, vector graphics, and layout. Repair any mismatched text or vector colors, font choices, and positions, then export the latest corrected result as a PPTX.`;
+    codexOutputCover.src = entry.cover;
+    codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
+    codexOutputTitle.textContent = entry.title;
+    codexOutputMeta.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Repaired editable PowerPoint";
+    codexOutputView.onclick = () => openViewer(entry);
+    codexOutputDownload.href = latestPowerPointRelease + "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx";
+    codexOutputDownload.setAttribute("aria-label", entry.title + " · Download PowerPoint");
   }
 
   function renderCases(filter) {
@@ -523,6 +554,22 @@ async function initLatestCases() {
   }
   filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
   renderCases("all");
+
+  if (codexSelect) {
+    codexSelect.replaceChildren(...manifest.cases.map((entry) => {
+      const option = document.createElement("option");
+      option.value = entry.id;
+      option.textContent = entry.title;
+      return option;
+    }));
+    const initialCase = manifest.cases.find((entry) => entry.category === "deck") || manifest.cases[0];
+    codexSelect.value = initialCase.id;
+    updateCodexConversation(initialCase);
+    codexSelect.addEventListener("change", () => {
+      const entry = manifest.cases.find((item) => item.id === codexSelect.value);
+      if (entry) updateCodexConversation(entry);
+    });
+  }
 
   if (manifest.video && videoPanel) {
     videoPanel.hidden = false;
