@@ -519,9 +519,14 @@ async function initLatestCases() {
     media.type = "button";
     media.setAttribute("aria-label", "Open " + entry.title);
     const image = document.createElement("img");
-    image.src = entry.cover;
+    // These cards are rendered after a filter click. Resolve the asset against
+    // the current page and load it eagerly so the newly inserted preview is
+    // requested immediately instead of waiting on a lazy-loading viewport
+    // calculation.
+    image.src = new URL(entry.cover, document.baseURI).href;
     image.alt = entry.title + " preview";
-    image.loading = "lazy";
+    image.loading = "eager";
+    image.fetchPriority = "high";
     image.decoding = "async";
     const badge = document.createElement("span");
     badge.className = "latest-case-badge";
@@ -566,16 +571,15 @@ async function initLatestCases() {
 
   function updateCodexConversation(entry) {
     if (!codexSelect || !codexPrompt || !codexOutputCover || !codexOutputTitle || !codexOutputMeta || !codexOutputView || !codexOutputDownload) return;
-    const outputType = entry.category === "deck" ? "editable PowerPoint deck" : "editable PowerPoint file";
     codexPrompt.replaceChildren();
-    codexPrompt.append(document.createTextNode("Use the "));
+    codexPrompt.append(document.createTextNode("Use the skill "));
     const skillLink = document.createElement("a");
     skillLink.href = "https://github.com/Aixio-AI/DesignX";
     skillLink.target = "_blank";
     skillLink.rel = "noopener";
-    skillLink.textContent = "DesignX SKILL";
-    codexPrompt.append(skillLink, document.createTextNode(` from GitHub to create “${entry.title}” as an ${outputType}. Preserve the page-by-page structure, typography, colors, vector graphics, and layout. Repair any mismatched text or vector colors, font choices, and positions, then export the latest corrected result as a PPTX.`));
-    codexOutputCover.src = entry.cover;
+    skillLink.textContent = "https://github.com/Aixio-AI/DesignX";
+    codexPrompt.append(skillLink, document.createTextNode(` to create “${entry.title}” introduction PPT.`));
+    codexOutputCover.src = new URL(entry.cover, document.baseURI).href;
     codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
     codexOutputTitle.textContent = entry.title;
     codexOutputMeta.textContent = entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Repaired editable PowerPoint";
