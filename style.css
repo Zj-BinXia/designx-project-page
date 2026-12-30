@@ -406,11 +406,13 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
 .codex-result-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
 .codex-result-actions .button { min-height: 36px; padding: .45rem .75rem; font-size: .8rem; }
 .latest-filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; }
+.latest-sample-filters { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: -.85rem 0 1.6rem; }
+.latest-sample-filter-label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .latest-code-category-heading { display: grid; gap: .35rem; margin-top: 2rem; }
 .latest-code-category-heading > p:last-child { color: var(--muted); font-size: .92rem; }
-.latest-filter { min-height: 40px; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; font-weight: 650; }
-.latest-filter:hover { border-color: var(--accent); color: var(--accent); }
-.latest-filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.latest-filter, .latest-sample-filter { min-height: 40px; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; font-weight: 650; }
+.latest-filter:hover, .latest-sample-filter:hover { border-color: var(--accent); color: var(--accent); }
+.latest-filter[aria-pressed="true"], .latest-sample-filter[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
 .latest-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .latest-case-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 30px #1011160a; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .latest-case-card:hover { border-color: #c9cdfb; box-shadow: 0 18px 42px #2029f51a; transform: translateY(-4px); }

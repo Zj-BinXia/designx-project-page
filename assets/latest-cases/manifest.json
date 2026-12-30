@@ -603,6 +603,7 @@
                       "title":  "Baizhou-Resume-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "resume",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/30_1.jpg",
                       "pages":  [
@@ -617,6 +618,7 @@
                       "title":  "Cocktail-Forecast-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "menu",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/31_1.jpg",
                       "pages":  [
@@ -631,6 +633,7 @@
                       "title":  "Garden-in-Half-Bloom-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "menu",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/32_1.jpg",
                       "pages":  [
@@ -645,6 +648,7 @@
                       "title":  "Lunar-Canteen-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "menu",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/33_1.jpg",
                       "pages":  [
@@ -659,6 +663,7 @@
                       "title":  "MORPH-LAB-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "business-card",
                       "pageCount":  2,
                       "cover":  "assets/latest-cases/pages/34_1.jpg",
                       "pages":  [
@@ -674,6 +679,7 @@
                       "title":  "Odd-Orbit-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "packaging",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/35_1.jpg",
                       "pages":  [
@@ -688,6 +694,7 @@
                       "title":  "Recipe-No-37-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "packaging",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/36_1.jpg",
                       "pages":  [
@@ -702,6 +709,7 @@
                       "title":  "Xingye-He-Level-Designer-Sample-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "resume",
                       "pageCount":  1,
                       "cover":  "assets/latest-cases/pages/37_1.jpg",
                       "pages":  [
@@ -716,6 +724,7 @@
                       "title":  "Zhiye-Shen-Editable",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "resume",
                       "pageCount":  2,
                       "cover":  "assets/latest-cases/pages/38_1.jpg",
                       "pages":  [
@@ -731,6 +740,7 @@
                       "title":  "山月入杯-英文茶礼盒-可编辑图层",
                       "category":  "sample",
                       "categoryLabel":  "Other editable samples",
+                      "sampleType":  "packaging",
                       "pageCount":  3,
                       "cover":  "assets/latest-cases/pages/39_1.jpg",
                       "pages":  [

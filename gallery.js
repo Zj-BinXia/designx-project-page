@@ -425,6 +425,7 @@ setUpTabs("svg", svgCases, (selectedCase) => {
 async function initLatestCases() {
   const grid = document.querySelector("#latest-case-grid");
   const filters = [...document.querySelectorAll(".latest-filter")];
+  const sampleFilters = [...document.querySelectorAll(".latest-sample-filter")];
   const summary = document.querySelector("#latest-cases-summary");
   const viewer = document.querySelector("#latest-viewer");
   const viewerTitle = document.querySelector("#latest-viewer-title");
@@ -466,6 +467,12 @@ async function initLatestCases() {
     poster: "Latest repaired poster export",
     video: "Code-to-video · Latest repaired storyboard",
     sample: "Latest editable sample export"
+  };
+  const sampleTypeNames = {
+    resume: "Resume / portfolio",
+    menu: "Menu",
+    packaging: "Packaging",
+    "business-card": "Business card"
   };
 
   summary.innerHTML = "<span><strong>" + manifest.totalCases + "</strong> cases</span><span><strong>" + manifest.totalPages + "</strong> pages</span><span>latest repaired renders</span>";
@@ -518,7 +525,7 @@ async function initLatestCases() {
     image.decoding = "async";
     const badge = document.createElement("span");
     badge.className = "latest-case-badge";
-    badge.textContent = categoryNames[entry.category] || "Case";
+    badge.textContent = entry.category === "sample" ? (sampleTypeNames[entry.sampleType] || "Other sample") : (categoryNames[entry.category] || "Case");
     media.append(image, badge);
     media.addEventListener("click", () => openViewer(entry));
 
@@ -528,7 +535,8 @@ async function initLatestCases() {
     title.textContent = entry.title;
     const meta = document.createElement("p");
     meta.className = "latest-case-meta";
-    const categoryLabel = entry.category === "sample" ? "Other sample · Editable PowerPoint" : (categoryNames[entry.category] || "Case");
+    const sampleLabel = entry.category === "sample" ? (sampleTypeNames[entry.sampleType] || "Other sample") : null;
+    const categoryLabel = entry.category === "sample" ? "Other sample · " + sampleLabel + " · Editable PowerPoint" : (categoryNames[entry.category] || "Case");
     meta.textContent = categoryLabel + " · " + entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entry.category] || "Latest export");
     const note = document.createElement("p");
     note.className = "latest-case-note";
@@ -559,7 +567,14 @@ async function initLatestCases() {
   function updateCodexConversation(entry) {
     if (!codexSelect || !codexPrompt || !codexOutputCover || !codexOutputTitle || !codexOutputMeta || !codexOutputView || !codexOutputDownload) return;
     const outputType = entry.category === "deck" ? "editable PowerPoint deck" : "editable PowerPoint file";
-    codexPrompt.textContent = `Codex, please reconstruct “${entry.title}” as an ${outputType}. Preserve the page-by-page structure, typography, colors, vector graphics, and layout. Repair any mismatched text or vector colors, font choices, and positions, then export the latest corrected result as a PPTX.`;
+    codexPrompt.replaceChildren();
+    codexPrompt.append(document.createTextNode("Use the "));
+    const skillLink = document.createElement("a");
+    skillLink.href = "https://github.com/Aixio-AI/DesignX";
+    skillLink.target = "_blank";
+    skillLink.rel = "noopener";
+    skillLink.textContent = "DesignX SKILL";
+    codexPrompt.append(skillLink, document.createTextNode(` from GitHub to create “${entry.title}” as an ${outputType}. Preserve the page-by-page structure, typography, colors, vector graphics, and layout. Repair any mismatched text or vector colors, font choices, and positions, then export the latest corrected result as a PPTX.`));
     codexOutputCover.src = entry.cover;
     codexOutputCover.alt = entry.title + " · Generated PowerPoint preview";
     codexOutputTitle.textContent = entry.title;
@@ -570,15 +585,30 @@ async function initLatestCases() {
   }
 
   function renderCases(filter) {
-    const entries = filter === "all" ? manifest.cases : manifest.cases.filter((entry) => entry.category === filter);
+    let entries;
+    if (filter === "all") {
+      entries = manifest.cases;
+    } else if (filter === "sample") {
+      entries = manifest.cases.filter((entry) => entry.category === "sample");
+    } else if (filter.startsWith("sample-")) {
+      const sampleType = filter.slice("sample-".length);
+      entries = manifest.cases.filter((entry) => entry.category === "sample" && entry.sampleType === sampleType);
+    } else {
+      entries = manifest.cases.filter((entry) => entry.category === filter);
+    }
     grid.replaceChildren(...entries.map(makeCaseCard));
     filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+    sampleFilters.forEach((button) => {
+      const sampleFilter = button.dataset.filter;
+      button.setAttribute("aria-pressed", String(sampleFilter === filter || (sampleFilter === "sample" && filter === "sample")));
+    });
     const showCodeToVideo = filter === "all" || filter === "video";
     if (codeCategoryHeading) codeCategoryHeading.hidden = !showCodeToVideo;
     if (videoPanel) videoPanel.hidden = !showCodeToVideo;
     if (codeProjectsPanel) codeProjectsPanel.hidden = !showCodeToVideo;
   }
   filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
+  sampleFilters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
   renderCases("all");
 
   if (codexSelect) {
