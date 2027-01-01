@@ -113,7 +113,8 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 .features strong { display: block; margin-bottom: .2rem; font-size: 1.15rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); }
 .features span { white-space: nowrap; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.project-links { display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; gap: 12px; }
+.project-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.project-links-break { flex-basis: 100%; width: 0; height: 0; }
 .project-links .button {
   gap: .5rem;
   padding-inline: 1rem;
@@ -478,6 +479,7 @@ a.gallery-media::after { content: "↗"; font-size: 1rem; }
 @media (max-width: 1020px) {
   .shell { width: calc(100% - 60px); }
   .project-links { display: grid; grid-template-columns: repeat(3, auto); }
+  .project-links-break { display: none; }
   .section-heading { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .motivation { grid-template-columns: 1fr 2fr; }
   .motivation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
