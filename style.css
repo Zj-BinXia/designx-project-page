@@ -113,6 +113,7 @@ section[id], .anchor-alias { scroll-margin-top: 1.5rem; }
 .features strong { display: block; margin-bottom: .2rem; font-size: 1.15rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); }
 .features span { white-space: nowrap; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.project-links { display: grid; grid-template-columns: repeat(5, max-content); justify-content: center; gap: 12px; }
 .project-links .button {
   gap: .5rem;
   padding-inline: 1rem;
