@@ -67,6 +67,7 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
+const homepageFeaturedVideoId = "anc-12";
 const codeVideoPromptDescriptions = {
   "last-train": "a cinematic story about editing a train-chase scene and screen-direction rhythm",
   "ai-future-society": "how artificial intelligence may shape society and everyday life",
@@ -556,11 +557,17 @@ async function initLatestCases() {
     if (pageFilter === "all") return entries;
     return entries.filter((entry) => entry.category === pageFilter);
   };
+  const homepageCodexEntries = (() => {
+    const featured = codeVideoCodexEntries.find((entry) => entry.id === "code2video-" + homepageFeaturedVideoId);
+    return featured
+      ? [featured, ...codeVideoCodexEntries.filter((entry) => entry !== featured)]
+      : codeVideoCodexEntries;
+  })();
   const codexEntries = pageFilter === "video"
     ? codeVideoCodexEntries
     : pageFilter === "deck"
       ? manifest.cases.filter((entry) => entry.category === "deck")
-      : [...codeVideoCodexEntries, ...manifest.cases];
+      : [...homepageCodexEntries, ...manifest.cases];
   const pageCases = restrictToPage(manifest.cases);
 
   if (summary) {
@@ -746,21 +753,35 @@ async function initLatestCases() {
     });
   }
 
-  if (manifest.video && videoPanel) {
+  const homepageFeaturedVideo = pageFilter === "all"
+    ? extraCodeVideoProjects.find((project) => project.id === homepageFeaturedVideoId)
+    : null;
+  const featuredVideo = homepageFeaturedVideo
+    ? {
+      ...manifest.video,
+      title: homepageFeaturedVideo.title,
+      video: homepageFeaturedVideo.video,
+      pptx: homepageFeaturedVideo.pptx,
+      poster: homepageFeaturedVideo.cover,
+      description: "Rendered MP4, editable PPTX, and a code-to-video storyboard example."
+    }
+    : manifest.video;
+
+  if (featuredVideo && videoPanel) {
     videoPanel.hidden = false;
     const video = document.createElement("video");
     video.controls = true;
     video.preload = "metadata";
-    video.poster = resolveAssetPath(manifest.video.poster);
+    video.poster = resolveAssetPath(featuredVideo.poster);
     video.setAttribute("playsinline", "");
     const source = document.createElement("source");
-    source.src = manifest.video.video;
+    source.src = featuredVideo.video;
     source.type = "video/mp4";
     video.append(source);
-    if (manifest.video.captions) {
+    if (featuredVideo.captions) {
       const track = document.createElement("track");
       track.kind = "subtitles";
-      track.src = manifest.video.captions;
+      track.src = featuredVideo.captions;
       track.srclang = "en";
       track.label = "English";
       video.append(track);
@@ -769,30 +790,30 @@ async function initLatestCases() {
     copy.className = "latest-video-copy";
     const kicker = document.createElement("p");
     kicker.className = "latest-case-kicker";
-    kicker.textContent = manifest.video.label;
+    kicker.textContent = featuredVideo.label;
     const heading = document.createElement("h3");
-    heading.textContent = manifest.video.title;
+    heading.textContent = featuredVideo.title;
     const description = document.createElement("p");
-    description.textContent = manifest.video.description;
+    description.textContent = featuredVideo.description;
     const link = document.createElement("a");
     link.className = "button";
-    link.href = manifest.video.video;
+    link.href = featuredVideo.video;
     link.download = "";
     link.textContent = "Download MP4";
     const videoActions = document.createElement("div");
     videoActions.className = "latest-video-actions";
     const playLink = document.createElement("a");
     playLink.className = "button button-primary";
-    playLink.href = manifest.video.video;
+    playLink.href = featuredVideo.video;
     playLink.target = "_blank";
     playLink.rel = "noopener";
     playLink.textContent = "Play video";
     videoActions.append(playLink);
     videoActions.append(link);
-    if (manifest.video.pptx) {
+    if (featuredVideo.pptx) {
       const pptxLink = document.createElement("a");
       pptxLink.className = "button";
-      pptxLink.href = manifest.video.pptx;
+      pptxLink.href = featuredVideo.pptx;
       pptxLink.download = "";
       pptxLink.textContent = "Download PPTX";
       videoActions.append(pptxLink);
@@ -801,7 +822,9 @@ async function initLatestCases() {
     videoPanel.replaceChildren(video, copy);
   }
 
-  const codeProjects = [...extraCodeVideoProjects, ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])];
+  const codeProjects = pageFilter === "all" && homepageFeaturedVideo
+    ? [homepageFeaturedVideo, ...extraCodeVideoProjects.filter((project) => project.id !== homepageFeaturedVideoId), ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])]
+    : [...extraCodeVideoProjects, ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])];
   if (codeProjects.length && codeProjectsPanel) {
     codeProjectsPanel.hidden = false;
     codeProjects.forEach((project) => {
