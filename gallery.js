@@ -67,6 +67,8 @@ const svgViews = [
 
 const powerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/powerpoint-examples/";
 const latestPowerPointRelease = "https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/";
+/* Embedded manifest fallback keeps the gallery available when index.html is opened with file://. */
+const latestCasesManifestFallback = {"generated":"2026-12-30","delivery":"all-repaired-20261230","totalCases":39,"totalPages":231,"cases":[{"id":"01","title":"11000 Meters Below","category":"deck","categoryLabel":"Decks","pageCount":18,"cover":"assets/latest-cases/pages/01_1.jpg","pages":["assets/latest-cases/pages/01_1.jpg","assets/latest-cases/pages/01_2.jpg","assets/latest-cases/pages/01_3.jpg","assets/latest-cases/pages/01_4.jpg","assets/latest-cases/pages/01_5.jpg","assets/latest-cases/pages/01_6.jpg","assets/latest-cases/pages/01_7.jpg","assets/latest-cases/pages/01_8.jpg","assets/latest-cases/pages/01_9.jpg","assets/latest-cases/pages/01_10.jpg","assets/latest-cases/pages/01_11.jpg","assets/latest-cases/pages/01_12.jpg","assets/latest-cases/pages/01_13.jpg","assets/latest-cases/pages/01_14.jpg","assets/latest-cases/pages/01_15.jpg","assets/latest-cases/pages/01_16.jpg","assets/latest-cases/pages/01_17.jpg","assets/latest-cases/pages/01_18.jpg"],"sha256":"587d2d0ed85aeeccfdb6f7143a0cb804024683a398b92ec93f52aadec4a37a64","fixed":"p3 编号拉正","source":"01-多页课件\\11000 Meters Below.pptx"},{"id":"02","title":"AI History","category":"deck","categoryLabel":"Decks","pageCount":9,"cover":"assets/latest-cases/pages/02_1.jpg","pages":["assets/latest-cases/pages/02_1.jpg","assets/latest-cases/pages/02_2.jpg","assets/latest-cases/pages/02_3.jpg","assets/latest-cases/pages/02_4.jpg","assets/latest-cases/pages/02_5.jpg","assets/latest-cases/pages/02_6.jpg","assets/latest-cases/pages/02_7.jpg","assets/latest-cases/pages/02_8.jpg","assets/latest-cases/pages/02_9.jpg"],"sha256":"6a0d4c5766bb800978bcb1e703bc1b48bb45879767e7ac9704872f0de7528441","fixed":"p3 蓝线左移","source":"01-多页课件\\AI History.pptx"},{"id":"03","title":"Christmas in China","category":"deck","categoryLabel":"Decks","pageCount":7,"cover":"assets/latest-cases/pages/03_1.jpg","pages":["assets/latest-cases/pages/03_1.jpg","assets/latest-cases/pages/03_2.jpg","assets/latest-cases/pages/03_3.jpg","assets/latest-cases/pages/03_4.jpg","assets/latest-cases/pages/03_5.jpg","assets/latest-cases/pages/03_6.jpg","assets/latest-cases/pages/03_7.jpg"],"sha256":"9f5a4e312a73ed9c3924583f5e2eb608feac3e436137c1bfba13214752495caf","fixed":"","source":"01-多页课件\\Christmas in China.pptx"},{"id":"04","title":"How Global Supply Chains Work","category":"deck","categoryLabel":"Decks","pageCount":6,"cover":"assets/latest-cases/pages/04_1.jpg","pages":["assets/latest-cases/pages/04_1.jpg","assets/latest-cases/pages/04_2.jpg","assets/latest-cases/pages/04_3.jpg","assets/latest-cases/pages/04_4.jpg","assets/latest-cases/pages/04_5.jpg","assets/latest-cases/pages/04_6.jpg"],"sha256":"a544d19d66311d7f17c121a1ce4fc2339c9a8d36fba33ccf3899af4499feaa90","fixed":"","source":"03-供应链动画和视频\\How Global Supply Chains Work.pptx"},{"id":"05","title":"How Microchips Are Made","category":"deck","categoryLabel":"Decks","pageCount":22,"cover":"assets/latest-cases/pages/05_1.jpg","pages":["assets/latest-cases/pages/05_1.jpg","assets/latest-cases/pages/05_2.jpg","assets/latest-cases/pages/05_3.jpg","assets/latest-cases/pages/05_4.jpg","assets/latest-cases/pages/05_5.jpg","assets/latest-cases/pages/05_6.jpg","assets/latest-cases/pages/05_7.jpg","assets/latest-cases/pages/05_8.jpg","assets/latest-cases/pages/05_9.jpg","assets/latest-cases/pages/05_10.jpg","assets/latest-cases/pages/05_11.jpg","assets/latest-cases/pages/05_12.jpg","assets/latest-cases/pages/05_13.jpg","assets/latest-cases/pages/05_14.jpg","assets/latest-cases/pages/05_15.jpg","assets/latest-cases/pages/05_16.jpg","assets/latest-cases/pages/05_17.jpg","assets/latest-cases/pages/05_18.jpg","assets/latest-cases/pages/05_19.jpg","assets/latest-cases/pages/05_20.jpg","assets/latest-cases/pages/05_21.jpg","assets/latest-cases/pages/05_22.jpg"],"sha256":"b6de319ddcbb5ce993dd0d3b9d7d069b70113b49cd0ccc0740f8905e0d6630d1","fixed":"p6/p20 引线颜色","source":"01-多页课件\\How Microchips Are Made.pptx"},{"id":"06","title":"Interstellar Migration Plan 2077","category":"deck","categoryLabel":"Decks","pageCount":15,"cover":"assets/latest-cases/pages/06_1.jpg","pages":["assets/latest-cases/pages/06_1.jpg","assets/latest-cases/pages/06_2.jpg","assets/latest-cases/pages/06_3.jpg","assets/latest-cases/pages/06_4.jpg","assets/latest-cases/pages/06_5.jpg","assets/latest-cases/pages/06_6.jpg","assets/latest-cases/pages/06_7.jpg","assets/latest-cases/pages/06_8.jpg","assets/latest-cases/pages/06_9.jpg","assets/latest-cases/pages/06_10.jpg","assets/latest-cases/pages/06_11.jpg","assets/latest-cases/pages/06_12.jpg","assets/latest-cases/pages/06_13.jpg","assets/latest-cases/pages/06_14.jpg","assets/latest-cases/pages/06_15.jpg"],"sha256":"316bf1b1875b0f0abbb4cd7b7267a4b9929f6c87a1b9f9b033ecbeb7d3c882a0","fixed":"","source":"01-多页课件\\Interstellar Migration Plan 2077.pptx"},{"id":"07","title":"One Nearside","category":"deck","categoryLabel":"Decks","pageCount":13,"cover":"assets/latest-cases/pages/07_1.jpg","pages":["assets/latest-cases/pages/07_1.jpg","assets/latest-cases/pages/07_2.jpg","assets/latest-cases/pages/07_3.jpg","assets/latest-cases/pages/07_4.jpg","assets/latest-cases/pages/07_5.jpg","assets/latest-cases/pages/07_6.jpg","assets/latest-cases/pages/07_7.jpg","assets/latest-cases/pages/07_8.jpg","assets/latest-cases/pages/07_9.jpg","assets/latest-cases/pages/07_10.jpg","assets/latest-cases/pages/07_11.jpg","assets/latest-cases/pages/07_12.jpg","assets/latest-cases/pages/07_13.jpg"],"sha256":"8f8bdee180a87b2d4d9806e1f7b08ebd99c9c5733403c0b3a5c33feeb213f163","fixed":"p4 时间线节点","source":"01-多页课件\\One Nearside.pptx"},{"id":"08","title":"Speed Awakens - Gallery","category":"deck","categoryLabel":"Decks","pageCount":13,"cover":"assets/latest-cases/pages/08_1.jpg","pages":["assets/latest-cases/pages/08_1.jpg","assets/latest-cases/pages/08_2.jpg","assets/latest-cases/pages/08_3.jpg","assets/latest-cases/pages/08_4.jpg","assets/latest-cases/pages/08_5.jpg","assets/latest-cases/pages/08_6.jpg","assets/latest-cases/pages/08_7.jpg","assets/latest-cases/pages/08_8.jpg","assets/latest-cases/pages/08_9.jpg","assets/latest-cases/pages/08_10.jpg","assets/latest-cases/pages/08_11.jpg","assets/latest-cases/pages/08_12.jpg","assets/latest-cases/pages/08_13.jpg"],"sha256":"f0db81de48876d9928d71128cdf100cb28e284680c1e9c4d11b092bf8edcb6dd","fixed":"","source":"01-多页课件\\Speed Awakens - Gallery.pptx"},{"id":"09","title":"Speed Awakens","category":"deck","categoryLabel":"Decks","pageCount":13,"cover":"assets/latest-cases/pages/09_1.jpg","pages":["assets/latest-cases/pages/09_1.jpg","assets/latest-cases/pages/09_2.jpg","assets/latest-cases/pages/09_3.jpg","assets/latest-cases/pages/09_4.jpg","assets/latest-cases/pages/09_5.jpg","assets/latest-cases/pages/09_6.jpg","assets/latest-cases/pages/09_7.jpg","assets/latest-cases/pages/09_8.jpg","assets/latest-cases/pages/09_9.jpg","assets/latest-cases/pages/09_10.jpg","assets/latest-cases/pages/09_11.jpg","assets/latest-cases/pages/09_12.jpg","assets/latest-cases/pages/09_13.jpg"],"sha256":"5c833d60c0448e9a7b17735e14444a819871a57350f98cffb634376a7fd23166","fixed":"p2 删除横线","source":"01-多页课件\\Speed Awakens.pptx"},{"id":"10","title":"The Global Journey of a Coffee Bean","category":"deck","categoryLabel":"Decks","pageCount":13,"cover":"assets/latest-cases/pages/10_1.jpg","pages":["assets/latest-cases/pages/10_1.jpg","assets/latest-cases/pages/10_2.jpg","assets/latest-cases/pages/10_3.jpg","assets/latest-cases/pages/10_4.jpg","assets/latest-cases/pages/10_5.jpg","assets/latest-cases/pages/10_6.jpg","assets/latest-cases/pages/10_7.jpg","assets/latest-cases/pages/10_8.jpg","assets/latest-cases/pages/10_9.jpg","assets/latest-cases/pages/10_10.jpg","assets/latest-cases/pages/10_11.jpg","assets/latest-cases/pages/10_12.jpg","assets/latest-cases/pages/10_13.jpg"],"sha256":"f5acc7bf73dafb751700508c05711d0df5dc32e131176d9d47b54d853d4c3bce","fixed":"p13 地名改大写","source":"01-多页课件\\The Global Journey of a Coffee Bean.pptx"},{"id":"11","title":"The Human Augmentation Project","category":"deck","categoryLabel":"Decks","pageCount":15,"cover":"assets/latest-cases/pages/11_1.jpg","pages":["assets/latest-cases/pages/11_1.jpg","assets/latest-cases/pages/11_2.jpg","assets/latest-cases/pages/11_3.jpg","assets/latest-cases/pages/11_4.jpg","assets/latest-cases/pages/11_5.jpg","assets/latest-cases/pages/11_6.jpg","assets/latest-cases/pages/11_7.jpg","assets/latest-cases/pages/11_8.jpg","assets/latest-cases/pages/11_9.jpg","assets/latest-cases/pages/11_10.jpg","assets/latest-cases/pages/11_11.jpg","assets/latest-cases/pages/11_12.jpg","assets/latest-cases/pages/11_13.jpg","assets/latest-cases/pages/11_14.jpg","assets/latest-cases/pages/11_15.jpg"],"sha256":"713122c999667ec80b30529fbd48c3e920eb5ec365e094d6a32a4c6d75130c67","fixed":"p4/p5/p8 圆环和压线","source":"01-多页课件\\The Human Augmentation Project.pptx"},{"id":"12","title":"The Scale of the Universe","category":"deck","categoryLabel":"Decks","pageCount":13,"cover":"assets/latest-cases/pages/12_1.jpg","pages":["assets/latest-cases/pages/12_1.jpg","assets/latest-cases/pages/12_2.jpg","assets/latest-cases/pages/12_3.jpg","assets/latest-cases/pages/12_4.jpg","assets/latest-cases/pages/12_5.jpg","assets/latest-cases/pages/12_6.jpg","assets/latest-cases/pages/12_7.jpg","assets/latest-cases/pages/12_8.jpg","assets/latest-cases/pages/12_9.jpg","assets/latest-cases/pages/12_10.jpg","assets/latest-cases/pages/12_11.jpg","assets/latest-cases/pages/12_12.jpg","assets/latest-cases/pages/12_13.jpg"],"sha256":"9ddfdca13f912ab0e4de1a2bc8053e4be5c52fb289352177433fd3bf2ed46ab6","fixed":"","source":"01-多页课件\\The Scale of the Universe.pptx"},{"id":"13","title":"The World of Pokémon","category":"deck","categoryLabel":"Decks","pageCount":8,"cover":"assets/latest-cases/pages/13_1.jpg","pages":["assets/latest-cases/pages/13_1.jpg","assets/latest-cases/pages/13_2.jpg","assets/latest-cases/pages/13_3.jpg","assets/latest-cases/pages/13_4.jpg","assets/latest-cases/pages/13_5.jpg","assets/latest-cases/pages/13_6.jpg","assets/latest-cases/pages/13_7.jpg","assets/latest-cases/pages/13_8.jpg"],"sha256":"d87c2d6819125dfa27dbab7eb12581b52c4892719443af63780f32589322911a","fixed":"","source":"01-多页课件\\The World of Pokémon.pptx"},{"id":"14","title":"四次工业革命","category":"deck","categoryLabel":"Decks","pageCount":20,"cover":"assets/latest-cases/pages/14_1.jpg","pages":["assets/latest-cases/pages/14_1.jpg","assets/latest-cases/pages/14_2.jpg","assets/latest-cases/pages/14_3.jpg","assets/latest-cases/pages/14_4.jpg","assets/latest-cases/pages/14_5.jpg","assets/latest-cases/pages/14_6.jpg","assets/latest-cases/pages/14_7.jpg","assets/latest-cases/pages/14_8.jpg","assets/latest-cases/pages/14_9.jpg","assets/latest-cases/pages/14_10.jpg","assets/latest-cases/pages/14_11.jpg","assets/latest-cases/pages/14_12.jpg","assets/latest-cases/pages/14_13.jpg","assets/latest-cases/pages/14_14.jpg","assets/latest-cases/pages/14_15.jpg","assets/latest-cases/pages/14_16.jpg","assets/latest-cases/pages/14_17.jpg","assets/latest-cases/pages/14_18.jpg","assets/latest-cases/pages/14_19.jpg","assets/latest-cases/pages/14_20.jpg"],"sha256":"3dbd7ec465763ce3e67c9a58e1670c44ace56a1947fdd0b26eb12ff41e2b635b","fixed":"","source":"01-多页课件\\四次工业革命.pptx"},{"id":"15","title":"火影忍者·第七班集结","category":"deck","categoryLabel":"Decks","pageCount":8,"cover":"assets/latest-cases/pages/15_1.jpg","pages":["assets/latest-cases/pages/15_1.jpg","assets/latest-cases/pages/15_2.jpg","assets/latest-cases/pages/15_3.jpg","assets/latest-cases/pages/15_4.jpg","assets/latest-cases/pages/15_5.jpg","assets/latest-cases/pages/15_6.jpg","assets/latest-cases/pages/15_7.jpg","assets/latest-cases/pages/15_8.jpg"],"sha256":"650c5b5a5cc613b12463acfa65153344a0c9bc652672234d507676755005dece","fixed":"","source":"01-多页课件\\火影忍者·第七班集结.pptx"},{"id":"16","title":"走进宝可梦世界","category":"deck","categoryLabel":"Decks","pageCount":6,"cover":"assets/latest-cases/pages/16_1.jpg","pages":["assets/latest-cases/pages/16_1.jpg","assets/latest-cases/pages/16_2.jpg","assets/latest-cases/pages/16_3.jpg","assets/latest-cases/pages/16_4.jpg","assets/latest-cases/pages/16_5.jpg","assets/latest-cases/pages/16_6.jpg"],"sha256":"ef4b1a4cb232a139d0d7ea5034806f6b64731bca1df0caa4774f0f26b673e782","fixed":"p4 时间线节点","source":"01-多页课件\\走进宝可梦世界.pptx"},{"id":"17","title":"2049 - The Human Exodus","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/17_1.jpg","pages":["assets/latest-cases/pages/17_1.jpg"],"sha256":"8d3edf7567cbf8e7b07fa07e0ee59c466f63813980b80c3d1d2411984f23e58d","fixed":"","source":"02-海报与详情页\\2049 - The Human Exodus.pptx"},{"id":"18","title":"An Ocean One Centimetre Deep","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/18_1.jpg","pages":["assets/latest-cases/pages/18_1.jpg"],"sha256":"4b90da994337c3c01047353c0ca20dbf3d86bbe79dc74a38458570b8823bec05","fixed":"","source":"02-海报与详情页\\An Ocean One Centimetre Deep.pptx"},{"id":"19","title":"Day 8 Mart","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/19_1.jpg","pages":["assets/latest-cases/pages/19_1.jpg"],"sha256":"28e20be4c2fa280f3f33a543d1d6ad4b138ead19199ff0f39408a6bb6118be72","fixed":"","source":"02-海报与详情页\\Day 8 Mart.pptx"},{"id":"20","title":"FROSTIDE - Alpine Shell","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/20_1.jpg","pages":["assets/latest-cases/pages/20_1.jpg"],"sha256":"920dba5091fa1d00796c580c19b244df0dbf372569c75d98f766fec5f4712a2c","fixed":"","source":"02-海报与详情页\\FROSTIDE - Alpine Shell.pptx"},{"id":"21","title":"LUMORA","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/21_1.jpg","pages":["assets/latest-cases/pages/21_1.jpg"],"sha256":"80d59a635d1e70fd98004879e77aaae771e56665fb7265d9bac154e4b12e8a6b","fixed":"","source":"02-海报与详情页\\LUMORA.pptx"},{"id":"22","title":"Mist Island Lab - Cedarwood Body Wash","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/22_1.jpg","pages":["assets/latest-cases/pages/22_1.jpg"],"sha256":"e476ea616439fe888bd603ef118d3b6598b36ab5eb85e9f0d450b74cee1e84e5","fixed":"","source":"02-海报与详情页\\Mist Island Lab - Cedarwood Body Wash.pptx"},{"id":"23","title":"NIVORA","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/23_1.jpg","pages":["assets/latest-cases/pages/23_1.jpg"],"sha256":"5555569b556c6d0ec6462d2b83d655d918f250f5aab533f12fde4e275440f922","fixed":"","source":"02-海报与详情页\\NIVORA.pptx"},{"id":"24","title":"Plants Have Something to Say","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/24_1.jpg","pages":["assets/latest-cases/pages/24_1.jpg"],"sha256":"77b32ec77db1c80f8d2dff879b116dc8b27b444f778edb83db783d097122aa94","fixed":"","source":"02-海报与详情页\\Plants Have Something to Say.pptx"},{"id":"25","title":"Project Zero-G","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/25_1.jpg","pages":["assets/latest-cases/pages/25_1.jpg"],"sha256":"b6b942e3a25e30ae0201b715699218c172ef9a458d681cd759668a547abe2e1b","fixed":"","source":"02-海报与详情页\\Project Zero-G.pptx"},{"id":"26","title":"Sugar Cube Planet","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/26_1.jpg","pages":["assets/latest-cases/pages/26_1.jpg"],"sha256":"bfae675a36a34d8894c151af569df018120180e7436a41ea7cd54a47c776cebe","fixed":"","source":"02-海报与详情页\\Sugar Cube Planet.pptx"},{"id":"27","title":"The Mountain Spirit Walks by Night","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/27_1.jpg","pages":["assets/latest-cases/pages/27_1.jpg"],"sha256":"6f1f1b6ae3ddbea26e0b944923d0bafd15ea3318cf52d49411ded38aed2062d0","fixed":"","source":"02-海报与详情页\\The Mountain Spirit Walks by Night.pptx"},{"id":"28","title":"WILDORDER","category":"poster","categoryLabel":"Posters and detail pages","pageCount":1,"cover":"assets/latest-cases/pages/28_1.jpg","pages":["assets/latest-cases/pages/28_1.jpg"],"sha256":"26bf6d2e48acdeb5fa3f28a56f4b327261bf191503b9d8307d111943f0d993d7","fixed":"","source":"02-海报与详情页\\WILDORDER.pptx"},{"id":"29","title":"How Global Supply Chains Work","category":"video","categoryLabel":"Animation and video","pageCount":6,"cover":"assets/latest-cases/pages/29_1.jpg","pages":["assets/latest-cases/pages/29_1.jpg","assets/latest-cases/pages/29_2.jpg","assets/latest-cases/pages/29_3.jpg","assets/latest-cases/pages/29_4.jpg","assets/latest-cases/pages/29_5.jpg","assets/latest-cases/pages/29_6.jpg"],"sha256":"a544d19d66311d7f17c121a1ce4fc2339c9a8d36fba33ccf3899af4499feaa90","fixed":"","source":"03-供应链动画和视频\\How Global Supply Chains Work.pptx"},{"id":"30","title":"Baizhou-Resume-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"resume","pageCount":1,"cover":"assets/latest-cases/pages/30_1.jpg","pages":["assets/latest-cases/pages/30_1.jpg"],"sha256":"c51c92bedad20180f82836ccdf01e00d9f68efda8a30f3cceaeeee5cfe940d35","fixed":"","source":"04-今日其他样例\\Baizhou-Resume-Editable.pptx"},{"id":"31","title":"Cocktail-Forecast-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"menu","pageCount":1,"cover":"assets/latest-cases/pages/31_1.jpg","pages":["assets/latest-cases/pages/31_1.jpg"],"sha256":"36493eca0083f73e1fa71e18a70ab7f8e7054344385f04b2d59ba6a9b6e05d59","fixed":"","source":"04-今日其他样例\\Cocktail-Forecast-Editable.pptx"},{"id":"32","title":"Garden-in-Half-Bloom-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"menu","pageCount":1,"cover":"assets/latest-cases/pages/32_1.jpg","pages":["assets/latest-cases/pages/32_1.jpg"],"sha256":"fccddd913027c67cc0de0661d381a254b530a03393b1439655f0b13a98e8b416","fixed":"","source":"04-今日其他样例\\Garden-in-Half-Bloom-Editable.pptx"},{"id":"33","title":"Lunar-Canteen-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"menu","pageCount":1,"cover":"assets/latest-cases/pages/33_1.jpg","pages":["assets/latest-cases/pages/33_1.jpg"],"sha256":"080f80234c0b0ecab58ac8e09e3321f7625716f30655383f6eae6f2b5d92f63d","fixed":"","source":"04-今日其他样例\\Lunar-Canteen-Editable.pptx"},{"id":"34","title":"MORPH-LAB-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"business-card","pageCount":2,"cover":"assets/latest-cases/pages/34_1.jpg","pages":["assets/latest-cases/pages/34_1.jpg","assets/latest-cases/pages/34_2.jpg"],"sha256":"3a8f9326d8709de91e905fb691a464b5cf9ef13eb09dd0cc37cdbe562d5dd57e","fixed":"","source":"04-今日其他样例\\MORPH-LAB-Editable.pptx"},{"id":"35","title":"Odd-Orbit-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"packaging","pageCount":1,"cover":"assets/latest-cases/pages/35_1.jpg","pages":["assets/latest-cases/pages/35_1.jpg"],"sha256":"157b4f69286ef1fed76a127777646f85dfaca2e2152ffe3b6208348d1fc805e1","fixed":"","source":"04-今日其他样例\\Odd-Orbit-Editable.pptx"},{"id":"36","title":"Recipe-No-37-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"packaging","pageCount":1,"cover":"assets/latest-cases/pages/36_1.jpg","pages":["assets/latest-cases/pages/36_1.jpg"],"sha256":"9658b97777201bd623683eed447d1d7c58817c5bc6e8ede579b56c18b5f52685","fixed":"","source":"04-今日其他样例\\Recipe-No-37-Editable.pptx"},{"id":"37","title":"Xingye-He-Level-Designer-Sample-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"resume","pageCount":1,"cover":"assets/latest-cases/pages/37_1.jpg","pages":["assets/latest-cases/pages/37_1.jpg"],"sha256":"8905f86be6aea890a2a297f0c6b98f545a7414ecc2055526f82eda6c51d097a5","fixed":"","source":"04-今日其他样例\\Xingye-He-Level-Designer-Sample-Editable.pptx"},{"id":"38","title":"Zhiye-Shen-Editable","category":"sample","categoryLabel":"Other editable samples","sampleType":"resume","pageCount":2,"cover":"assets/latest-cases/pages/38_1.jpg","pages":["assets/latest-cases/pages/38_1.jpg","assets/latest-cases/pages/38_2.jpg"],"sha256":"bc964f19253dcb053d07ceb5763fe822fd70670325c9ff00278c7b19270341c0","fixed":"","source":"04-今日其他样例\\Zhiye-Shen-Editable.pptx"},{"id":"39","title":"山月入杯-英文茶礼盒-可编辑图层","category":"sample","categoryLabel":"Other editable samples","sampleType":"packaging","pageCount":3,"cover":"assets/latest-cases/pages/39_1.jpg","pages":["assets/latest-cases/pages/39_1.jpg","assets/latest-cases/pages/39_2.jpg","assets/latest-cases/pages/39_3.jpg"],"sha256":"61af515598e0790f0e3941e1f28c7dbb40994ee4b5a74a09397396d3aa741074","fixed":"","source":"04-今日其他样例\\山月入杯-英文茶礼盒-可编辑图层.pptx"}],"video":{"title":"Last Train","label":"Code-to-video example","video":"https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/code2video-last-train.mp4","pptx":"https://github.com/Zj-BinXia/designx-project-page/releases/download/latest-cases/code2video-last-train.pptx","poster":"assets/latest-cases/code/last-train-cover.jpg","description":"Rendered MP4, editable PPTX, and a code-to-video storyboard example."},"codeProjects":[{"id":"tideglass","title":"Tideglass Canvas","duration":"16s review frame","cover":"assets/latest-cases/code/tideglass-16s.jpg","mobile":"assets/latest-cases/code/tideglass-mobile-16s.jpg","source":"assets/latest-cases/code/tideglass-source.zip","description":"Editable Canvas2D and Web Audio motion study."},{"id":"bezier","title":"Bézier SVG explainer","duration":"21s review frame","cover":"assets/latest-cases/code/bezier-21s.jpg","mobile":"assets/latest-cases/code/bezier-mobile-21s.jpg","source":"assets/latest-cases/code/bezier-source.zip","description":"Editable SVG and CSS motion study."}]};
 const homepageFeaturedVideoId = "anc-12";
 const codeVideoPromptDescriptions = {
   "last-train": "a cinematic story about editing a train-chase scene and screen-direction rhythm",
@@ -100,15 +102,15 @@ const deckPromptDescriptions = {
   "17": "a science-fiction story about humanity leaving Earth in 2049",
   "18": "an ocean-themed concept poster built around depth and perspective",
   "19": "a playful Martian day poster with a bold space-travel identity",
-  "20": "a winter alpine shell product poster for a cold-weather outdoor brand",
-  "21": "a luminous brand poster built around glow, color, and product identity",
-  "22": "a cedarwood body wash product poster with a misty island mood",
-  "23": "a premium beauty identity poster with a clean visual language",
+  "20": "a winter alpine shell product detail page for a cold-weather outdoor brand",
+  "21": "a luminous product detail page built around glow, color, and product identity",
+  "22": "a cedarwood body wash product detail page with a misty island mood",
+  "23": "a premium beauty product detail page with a clean visual language",
   "24": "an editorial poster about plant communication and hidden signals",
   "25": "a zero-gravity science-fiction poster about space and weightlessness",
-  "26": "a whimsical miniature planet poster built around sweet planetary imagery",
+  "26": "a whimsical miniature planet product detail page built around sweet planetary imagery",
   "27": "a night-time mountain folklore poster with a mysterious spirit",
-  "28": "a bold outdoor poster about wild energy and visual contrast",
+  "28": "a bold outdoor product detail page about wild energy and visual contrast",
   "29": "how sneakers move through factories, shipping, and inventory",
   "30": "an editable resume and portfolio for Baizhou",
   "31": "a cocktail menu presenting drinks and tasting details",
@@ -509,9 +511,8 @@ async function initLatestCases() {
   const viewerFull = document.querySelector("#latest-viewer-full");
   const viewerThumbs = document.querySelector("#latest-viewer-thumbs");
   const viewerClose = document.querySelector("#latest-viewer-close");
-  const videoPanel = document.querySelector("#latest-video");
   const codeProjectsPanel = document.querySelector("#latest-code-projects");
-  const codeCategoryHeading = document.querySelector("#latest-code-category-heading");
+  const codeCategoryHeading = document.querySelector("#examples-code2video");
   const codexSelect = document.querySelector("#codex-case-select");
   const codexPrompt = document.querySelector("#codex-prompt");
   const codexOutputCover = document.querySelector("#codex-output-cover");
@@ -529,20 +530,21 @@ async function initLatestCases() {
     if (!response.ok) throw new Error("manifest request failed");
     manifest = await response.json();
   } catch (error) {
-    grid.innerHTML = "<p>Latest cases are temporarily unavailable.</p>";
-    return;
+    manifest = latestCasesManifestFallback;
   }
 
   const categoryNames = {
     deck: "Deck",
     poster: "Poster",
     video: "Code-to-video",
+    "product-detail": "Product detail",
     sample: "Editable sample"
   };
   const categoryDescriptions = {
     deck: "Latest repaired deck export",
     poster: "Latest repaired poster export",
     video: "Code-to-video · Latest repaired storyboard",
+    "product-detail": "Product detail page · Latest repaired export",
     sample: "Latest editable sample export"
   };
   const sampleTypeNames = {
@@ -551,6 +553,9 @@ async function initLatestCases() {
     packaging: "Packaging",
     "business-card": "Business card"
   };
+  const productDetailIds = new Set(["20", "21", "22", "23", "26", "28"]);
+  const isProductDetail = (entry) => entry.category === "poster" && productDetailIds.has(String(entry.id));
+  const effectiveCategory = (entry) => isProductDetail(entry) ? "product-detail" : entry.category;
 
   const resolveAssetPath = (path) => new URL(path, document.baseURI).href;
   const restrictToPage = (entries) => {
@@ -614,7 +619,8 @@ async function initLatestCases() {
   function makeCaseCard(entry) {
     const card = document.createElement("article");
     card.className = "latest-case-card";
-    card.dataset.kind = entry.category;
+    const entryCategory = effectiveCategory(entry);
+    card.dataset.kind = entryCategory;
 
     const media = document.createElement("button");
     media.className = "latest-case-media";
@@ -632,7 +638,7 @@ async function initLatestCases() {
     image.decoding = "async";
     const badge = document.createElement("span");
     badge.className = "latest-case-badge";
-    badge.textContent = entry.category === "sample" ? (sampleTypeNames[entry.sampleType] || "Other sample") : (categoryNames[entry.category] || "Case");
+    badge.textContent = entryCategory === "sample" ? (sampleTypeNames[entry.sampleType] || "Other sample") : (categoryNames[entryCategory] || "Case");
     media.append(image, badge);
     media.addEventListener("click", () => openViewer(entry));
 
@@ -643,8 +649,23 @@ async function initLatestCases() {
     const meta = document.createElement("p");
     meta.className = "latest-case-meta";
     const sampleLabel = entry.category === "sample" ? (sampleTypeNames[entry.sampleType] || "Other sample") : null;
-    const categoryLabel = entry.category === "sample" ? "Other sample · " + sampleLabel + " · Editable PowerPoint" : (categoryNames[entry.category] || "Case");
-    meta.textContent = categoryLabel + " · " + entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entry.category] || "Latest export");
+    const categoryLabel = entryCategory === "sample" ? "Other sample · " + sampleLabel + " · Editable PowerPoint" : (categoryNames[entryCategory] || "Case");
+    meta.textContent = categoryLabel + " · " + entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · " + (categoryDescriptions[entryCategory] || "Latest export");
+    const promptDescription = entry.promptDescription || deckPromptDescriptions[String(entry.id)];
+    const prompt = document.createElement("p");
+    prompt.className = "latest-case-prompt";
+    const promptOutput = entryCategory === "deck"
+      ? "an editable presentation deck"
+      : entryCategory === "product-detail"
+        ? "a product detail page"
+        : entryCategory === "poster"
+          ? "a poster"
+          : entryCategory === "video"
+            ? "an editable storyboard"
+            : entryCategory === "sample"
+              ? (entry.sampleType === "resume" ? "a resume layout" : entry.sampleType === "menu" ? "a menu layout" : entry.sampleType === "business-card" ? "a business card layout" : entry.sampleType === "packaging" ? "a packaging layout" : "an editable design layout")
+              : "an editable design";
+    prompt.textContent = "User prompt · Use the skill https://github.com/Aixio-AI/DesignX to create " + promptOutput + " for “" + entry.title + "”" + (promptDescription ? ", " + promptDescription : "") + ".";
     const note = document.createElement("p");
     note.className = "latest-case-note";
     note.textContent = entry.fixed ? "Adjusted in latest pass · " + entry.fixed : "Re-exported from the latest repaired delivery";
@@ -666,7 +687,7 @@ async function initLatestCases() {
       download.setAttribute("aria-label", entry.title + " · Download PowerPoint");
       actions.append(download);
     }
-    body.append(title, meta, note, actions);
+    body.append(title, meta, prompt, note, actions);
     card.append(media, body);
     return card;
   }
@@ -721,7 +742,33 @@ async function initLatestCases() {
     } else {
       entries = restrictToPage(manifest.cases.filter((entry) => entry.category === filter));
     }
-    grid.replaceChildren(...entries.map(makeCaseCard));
+    const categoryGroups = [
+      { key: "deck", label: "Deck", kicker: "DECK EXAMPLES", description: "Editable presentation decks with repaired layouts, typography, and visual hierarchy.", id: "examples-deck", match: (entry) => entry.category === "deck" },
+      { key: "poster", label: "Poster", kicker: "POSTER EXAMPLES", description: "Single-page poster designs with the exported artwork and editable PowerPoint source.", id: "examples-poster", match: (entry) => entry.category === "poster" && !isProductDetail(entry) },
+      { key: "product-detail", label: "Product detail", kicker: "PRODUCT DETAIL EXAMPLES", description: "Long-form product pages that explain features, materials, usage, and the product story.", id: "examples-product-detail", match: (entry) => isProductDetail(entry) },
+      { key: "resume", label: "Resume", kicker: "RESUME EXAMPLES", description: "Editable resume and portfolio layouts for presenting experience and selected work.", id: "examples-resume", match: (entry) => entry.category === "sample" && entry.sampleType === "resume" },
+      { key: "menu", label: "Menu", kicker: "MENU EXAMPLES", description: "Editable menu layouts for drinks, dishes, and other hospitality concepts.", id: "examples-menu", match: (entry) => entry.category === "sample" && entry.sampleType === "menu" },
+      { key: "business-card", label: "Business card", kicker: "BUSINESS CARD EXAMPLES", description: "Compact identity layouts with editable typography, shapes, and print-ready composition.", id: "examples-business-card", match: (entry) => entry.category === "sample" && entry.sampleType === "business-card" },
+      { key: "packaging", label: "Packaging", kicker: "PACKAGING EXAMPLES", description: "Editable packaging concepts with product labels, panels, and presentation details.", id: "examples-packaging", match: (entry) => entry.category === "sample" && entry.sampleType === "packaging" },
+      { key: "other", label: "Other examples", kicker: "OTHER EXAMPLES", description: "Additional editable design samples from the latest repaired delivery.", id: "examples-other", match: (entry) => entry.category === "sample" && !["resume", "menu", "business-card", "packaging"].includes(entry.sampleType) }
+    ];
+    const groupedContent = [];
+    categoryGroups.forEach((group) => {
+      const groupEntries = entries.filter(group.match);
+      if (!groupEntries.length) return;
+      const heading = document.createElement("div");
+      heading.className = "latest-case-category";
+      heading.id = group.id;
+      const kicker = document.createElement("p");
+      kicker.className = "latest-cases-kicker";
+      kicker.textContent = group.kicker || group.label;
+      const description = document.createElement("p");
+      description.className = "latest-case-category-description";
+      description.textContent = group.description || "Latest editable examples.";
+      heading.append(kicker, description);
+      groupedContent.push(heading, ...groupEntries.map(makeCaseCard));
+    });
+    grid.replaceChildren(...groupedContent);
     filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
     sampleFilters.forEach((button) => {
       const sampleFilter = button.dataset.filter;
@@ -729,7 +776,6 @@ async function initLatestCases() {
     });
     const showCodeToVideo = pageFilter === "video" || (pageFilter === "all" && (filter === "all" || filter === "video"));
     if (codeCategoryHeading) codeCategoryHeading.hidden = !showCodeToVideo;
-    if (videoPanel) videoPanel.hidden = !showCodeToVideo;
     if (codeProjectsPanel) codeProjectsPanel.hidden = !showCodeToVideo;
   }
   filters.forEach((button) => button.addEventListener("click", () => renderCases(button.dataset.filter)));
@@ -756,75 +802,31 @@ async function initLatestCases() {
   const homepageFeaturedVideo = pageFilter === "all"
     ? extraCodeVideoProjects.find((project) => project.id === homepageFeaturedVideoId)
     : null;
-  const featuredVideo = homepageFeaturedVideo
-    ? {
-      ...manifest.video,
-      title: homepageFeaturedVideo.title,
-      video: homepageFeaturedVideo.video,
-      pptx: homepageFeaturedVideo.pptx,
-      poster: homepageFeaturedVideo.cover,
-      description: "Rendered MP4, editable PPTX, and a code-to-video storyboard example."
-    }
-    : manifest.video;
 
-  if (featuredVideo && videoPanel) {
-    videoPanel.hidden = false;
-    const video = document.createElement("video");
-    video.controls = true;
-    video.preload = "metadata";
-    video.poster = resolveAssetPath(featuredVideo.poster);
-    video.setAttribute("playsinline", "");
-    const source = document.createElement("source");
-    source.src = featuredVideo.video;
-    source.type = "video/mp4";
-    video.append(source);
-    if (featuredVideo.captions) {
-      const track = document.createElement("track");
-      track.kind = "subtitles";
-      track.src = featuredVideo.captions;
-      track.srclang = "en";
-      track.label = "English";
-      video.append(track);
-    }
-    const copy = document.createElement("div");
-    copy.className = "latest-video-copy";
-    const kicker = document.createElement("p");
-    kicker.className = "latest-case-kicker";
-    kicker.textContent = featuredVideo.label;
-    const heading = document.createElement("h3");
-    heading.textContent = featuredVideo.title;
-    const description = document.createElement("p");
-    description.textContent = featuredVideo.description;
-    const link = document.createElement("a");
-    link.className = "button";
-    link.href = featuredVideo.video;
-    link.download = "";
-    link.textContent = "Download MP4";
-    const videoActions = document.createElement("div");
-    videoActions.className = "latest-video-actions";
-    const playLink = document.createElement("a");
-    playLink.className = "button button-primary";
-    playLink.href = featuredVideo.video;
-    playLink.target = "_blank";
-    playLink.rel = "noopener";
-    playLink.textContent = "Play video";
-    videoActions.append(playLink);
-    videoActions.append(link);
-    if (featuredVideo.pptx) {
-      const pptxLink = document.createElement("a");
-      pptxLink.className = "button";
-      pptxLink.href = featuredVideo.pptx;
-      pptxLink.download = "";
-      pptxLink.textContent = "Download PPTX";
-      videoActions.append(pptxLink);
-    }
-    copy.append(kicker, heading, description, videoActions);
-    videoPanel.replaceChildren(video, copy);
-  }
-
+  const supplementalCodeProjects = Array.isArray(manifest.codeProjects)
+    ? manifest.codeProjects.filter((project) => !["tideglass", "bezier"].includes(project.id))
+    : [];
+  // Keep manifest-backed Code-to-video storyboards in the opening Code-to-video
+  // section so they do not appear again as a separate later category.
+  const manifestCodeVideoProjects = manifest.cases
+    .filter((entry) => entry.category === "video")
+    .map((entry) => ({
+      id: "manifest-code2video-" + entry.id,
+      title: entry.title,
+      duration: entry.pageCount + (entry.pageCount === 1 ? " page" : " pages") + " · Editable PPTX",
+      cover: entry.cover,
+      pages: entry.pages,
+      pageCount: entry.pageCount,
+      video: String(entry.id) === "29"
+        ? "assets/latest-cases/video/How-Global-Supply-Chains-Work.mp4"
+        : null,
+      pptx: latestPowerPointRelease + "latest-case-" + String(entry.id).padStart(2, "0") + ".pptx",
+      description: "Code-to-video storyboard example with an editable PowerPoint source.",
+      promptDescription: deckPromptDescriptions[String(entry.id)]
+    }));
   const codeProjects = pageFilter === "all" && homepageFeaturedVideo
-    ? [homepageFeaturedVideo, ...extraCodeVideoProjects.filter((project) => project.id !== homepageFeaturedVideoId), ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])]
-    : [...extraCodeVideoProjects, ...(Array.isArray(manifest.codeProjects) ? manifest.codeProjects : [])];
+    ? [homepageFeaturedVideo, ...extraCodeVideoProjects.filter((project) => project.id !== homepageFeaturedVideoId), ...manifestCodeVideoProjects, ...supplementalCodeProjects]
+    : [...extraCodeVideoProjects, ...manifestCodeVideoProjects, ...supplementalCodeProjects];
   if (codeProjects.length && codeProjectsPanel) {
     codeProjectsPanel.hidden = false;
     codeProjects.forEach((project) => {
@@ -850,15 +852,35 @@ async function initLatestCases() {
         image.alt = project.title + " motion frame";
         image.loading = "lazy";
         media.append(image);
-        media.addEventListener("click", () => showPreview(project.title, project.cover, project.cover, "Save image"));
+        media.addEventListener("click", () => {
+          if (project.pages?.length) {
+            openViewer({ title: project.title, pages: project.pages, pageCount: project.pageCount || project.pages.length });
+          } else {
+            showPreview(project.title, project.cover, project.cover, "Save image");
+          }
+        });
       }
       const copy = document.createElement("div");
       const title = document.createElement("h3");
       title.textContent = project.title;
       const meta = document.createElement("p");
       meta.textContent = project.duration + " · " + project.description;
+      const promptDescription = project.promptDescription;
+      const prompt = promptDescription ? document.createElement("p") : null;
+      if (prompt) {
+        prompt.className = "latest-code-project-prompt";
+        prompt.textContent = "User prompt · Use the skill https://github.com/Aixio-AI/DesignX to create an introduction video for “" + project.title + "”, " + promptDescription + ".";
+      }
       const actions = document.createElement("div");
       actions.className = "latest-code-project-actions";
+      if (project.pages?.length) {
+        const viewPages = document.createElement("button");
+        viewPages.className = "button button-primary";
+        viewPages.type = "button";
+        viewPages.textContent = "View pages";
+        viewPages.addEventListener("click", () => openViewer({ title: project.title, pages: project.pages, pageCount: project.pageCount || project.pages.length }));
+        actions.append(viewPages);
+      }
       if (project.video) {
         const playLink = document.createElement("a");
         playLink.className = "button button-primary";
@@ -890,7 +912,9 @@ async function initLatestCases() {
         source.textContent = "Download source";
         actions.append(source);
       }
-      copy.append(title, meta, actions);
+      copy.append(title, meta);
+      if (prompt) copy.append(prompt);
+      copy.append(actions);
       card.append(media, copy);
       codeProjectsPanel.append(card);
     });
